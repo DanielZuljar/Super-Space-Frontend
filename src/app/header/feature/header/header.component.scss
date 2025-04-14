@@ -1,40 +1,45 @@
 nav {
   display: flex;
   flex-direction: row;
-  height: 15vh;
+  height: 10vh;
   width: 100%;
-  border-right: none;
-  border-left: none;
   position: fixed;
-  background-color: black;
+  background-color: #040404;
   z-index: 1;
-  max-width: 100%;
+  max-width: 99.8%;
   gap: 2rem;
   color: white;
+  border-bottom: 2px solid #ffe711;
+  border-left: 2px solid #ffe711;
+  border-right: 2px solid #ffe711;
 }
 
 li {
   list-style: none;
   padding: 0;
-  margin-top: 45px;
+  margin-top: 25px;
   width: 20%;
 }
 
 a {
-  background-color: black;
+  background-color: #040404;
   color: white;
   text-align: center;
   margin-left: 7rem;
-  padding: 1.2rem;
-  border-radius: 2rem;
+  padding: 100% 1.2rem 7%;
   border-style: none;
   cursor: pointer;
-  font-family: Arial, serif;
   transition: 0.3s;
+  border-bottom: 2px solid #ffe711;
 }
 
 a:hover {
   background-color: #ffe711;
-  color: black;
-  box-shadow: 0 0 0 2px #ffffff;
+  color: #040404;
+  border-bottom: none;
+}
+
+a:active {
+  background-color: #fcf5b2;
+  transition: none;
 }
