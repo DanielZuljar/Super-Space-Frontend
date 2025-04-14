@@ -1,0 +1,10 @@
+import {spaceship} from './spaceship-model';
+
+export interface profile{
+  profileId: number;
+  profileRole: string;
+  username: string;
+  password: string;
+  faction: string;
+  ships: spaceship[];
+}
