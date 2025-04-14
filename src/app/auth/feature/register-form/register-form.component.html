@@ -1,0 +1,78 @@
+<div class="register-container">
+  <form class="register-form">
+    <div class="form-header">
+      <h2>Register</h2>
+    </div>
+
+    <div class="form-content">
+      <div class="form-columns">
+        <div class="form-column user-info">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="password"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="vertical-separator"></div>
+
+        <div class="form-column ship-info">
+          <div class="form-group">
+            <label>Ship Size</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="ship-size" value="S" checked />
+                <span>S</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="ship-size" value="M" />
+                <span>M</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="ship-size" value="L" />
+                <span>L</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ship-type">Ship Type</label>
+            <select id="ship-type" required>
+              <option value="" disabled selected>Select ship type</option>
+              <option value="civilian">Civilian</option>
+              <option value="cargo">Cargo</option>
+              <option value="trade">Trade</option>
+              <option value="military">Military</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ship-image">Ship Image</label>
+            <input type="file" id="ship-image" accept="image/*" />
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="dangerous-cargo" />
+            <label for="dangerous-cargo">Carrying dangerous cargo</label>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Register</button>
+    </div>
+  </form>
+</div>
