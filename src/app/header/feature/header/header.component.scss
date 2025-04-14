@@ -1,0 +1,40 @@
+nav {
+  display: flex;
+  flex-direction: row;
+  height: 15vh;
+  width: 100%;
+  border-right: none;
+  border-left: none;
+  position: fixed;
+  background-color: black;
+  z-index: 1;
+  max-width: 100%;
+  gap: 2rem;
+  color: white;
+}
+
+li {
+  list-style: none;
+  padding: 0;
+  margin-top: 45px;
+  width: 20%;
+}
+
+a {
+  background-color: black;
+  color: white;
+  text-align: center;
+  margin-left: 7rem;
+  padding: 1.2rem;
+  border-radius: 2rem;
+  border-style: none;
+  cursor: pointer;
+  font-family: Arial, serif;
+  transition: 0.3s;
+}
+
+a:hover {
+  background-color: #ffe711;
+  color: black;
+  box-shadow: 0 0 0 2px #ffffff;
+}
