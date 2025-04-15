@@ -4,8 +4,12 @@
     "register": "Registreren"
   },
 
-  "switch-language":{
+  "switch-language": {
     "switchToNL": "Nederlands",
     "switchToEN": "Engels"
+  },
+
+  "homepage": {
+    "reserve": "Reserveer een dock"
   }
 }

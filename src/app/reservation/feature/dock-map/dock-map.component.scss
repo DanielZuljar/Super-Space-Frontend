@@ -1,0 +1,79 @@
+.harbor {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  border: 3px solid black;
+  border-radius: 50%;
+  margin: auto;
+  background-color: #f8f9fa;
+}
+
+.dock {
+  position: absolute;
+  background-color: white;
+  border: 2px solid black;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+
+  &.S {
+    width: 40px;
+    height: 30px;
+  }
+
+  &.M {
+    width: 60px;
+    height: 30px;
+  }
+
+  &.L {
+    width: 40px;
+    height: 150px;
+  }
+
+  &.left {
+    top: 150px;
+    left: 30px;
+  }
+
+  &.right {
+    top: 150px;
+    right: 30px;
+  }
+
+  &.top-center {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &.bottom-center {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  // Top sectie
+  &.top-left       { top: 5%; left: 20%; }
+  &.top-mid-left   { top: 5%; left: 35%; }
+  &.top-center     { top: 2%; left: 50%; transform: translateX(-50%); }
+  &.top-mid-right  { top: 5%; right: 35%; }
+  &.top-right      { top: 5%; right: 20%; }
+
+  // Bottom sectie
+  &.bottom-left        { bottom: 5%; left: 20%; }
+  &.bottom-mid-left    { bottom: 5%; left: 35%; }
+  &.bottom-center      { bottom: 2%; left: 50%; transform: translateX(-50%); }
+  &.bottom-mid-right   { bottom: 5%; right: 35%; }
+  &.bottom-right       { bottom: 5%; right: 20%; }
+
+}
+
+.center-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+}
