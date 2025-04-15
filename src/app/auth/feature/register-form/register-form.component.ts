@@ -18,13 +18,30 @@ class AuthService {
 })
 export class RegisterFormComponent {
 
-  constructor(private router: Router) { }
+  constructor(private router: Router) {
+  }
 
   protected registerForm = new FormGroup({
-    "email": new FormControl("",[Validators.required, Validators.email]),
+    "email": new FormControl("", [Validators.required, Validators.email]),
     "password": new FormControl("", [Validators.required, Validators.minLength(8), passwordValidator.passwordValidation]),
-    "firstName": new FormControl("",[Validators.required, Validators.minLength(2)]),
-    "lastName": new FormControl("",[Validators.required, Validators.minLength(2)]),
+    "firstName": new FormControl("", [Validators.required, Validators.minLength(2)]),
+    "lastName": new FormControl("", [Validators.required, Validators.minLength(2)]),
   });
 
+  onSubmit() {
+
+    console.log("Submitted!");
+    if (this.registerForm.valid) {
+    }
+
+    if (this.registerForm.valid) {
+      const userData = {
+        email: this.registerForm.value.email,
+        password: this.registerForm.value.password,
+        firstName: this.registerForm.value.firstName,
+        lastName: this.registerForm.value.lastName
+      };
+
+    }
+  }
 }
