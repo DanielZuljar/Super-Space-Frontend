@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { HomepageComponent } from './home/feature/homepage/homepage.component';
 import { ReservationPageComponent } from './reservation/feature/reservation-page/reservation-page.component';
 import { LoginFormComponent } from './auth/feature/login-form/login-form.component';
+import { RegisterFormComponent } from './auth/feature/register-form/register-form.component';
 
 export const routes: Routes = [
   {
@@ -15,5 +16,9 @@ export const routes: Routes = [
   {
     path: 'login',
     component: LoginFormComponent,
+  },
+  {
+    path: 'register',
+    component: RegisterFormComponent,
   },
 ];
