@@ -11,6 +11,12 @@
     "switchToEN": "Engels"
   },
 
+  "user-page": {
+    "myProfile": "Mijn profiel",
+    "faction": "Factie:",
+    "myShip": "Mijn schepen:"
+  },
+
   "homepage": {
     "reserve": "Reserveer een dock"
   }
