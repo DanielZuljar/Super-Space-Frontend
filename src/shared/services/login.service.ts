@@ -1,10 +1,10 @@
-import {inject, Injectable, Signal, signal} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {LoginResponse} from '../models/login-response-model';
-import {Observable, tap} from 'rxjs';
-import {environment} from '../../environments/environment';
-import {RegisterDTO} from '../models/dto/register-dto-model';
-
+import { inject, Injectable, Signal, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { LoginResponse } from '../models/login-response-model';
+import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { RegisterDTO } from '../models/dto/register-dto-model';
+import { LoginDTO } from '../models/dto/login-dto-model';
 
 
 @Injectable({
@@ -31,7 +31,7 @@ export class LoginService {
     return this.httpClient.post<LoginResponse>(`${environment.API_URL}/login`, loginDTO)
       .pipe(
         tap(loginResponse => {
-          if(loginResponse) {
+          if (loginResponse) {
             this.setToken(loginResponse.token);
           }
         })
@@ -42,7 +42,7 @@ export class LoginService {
     return this.httpClient.post<LoginResponse>(`${environment.API_URL}/register`, registerDTO)
       .pipe(
         tap(loginResponse => {
-          if(loginResponse) {
+          if (loginResponse) {
             this.setToken(loginResponse.token);
           }
         })
