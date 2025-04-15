@@ -1,6 +1,6 @@
 import {spaceship} from './spaceship-model';
 
-export interface profile{
+export interface Profile {
   profileId: number;
   profileRole: string;
   username: string;

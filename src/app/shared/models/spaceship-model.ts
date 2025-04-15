@@ -1,9 +1,9 @@
-import {profile} from './profile-model';
+import {Profile} from './profile-model';
 import {reservation} from './reservation-model';
 
 export interface spaceship{
   spaceshipId: number;
-  profile: profile;
+  profile: Profile;
   size: string;
   type: string;
   image_url: string;
