@@ -23,6 +23,10 @@ export class LoginService {
     return this.loggedIn();
   }
 
+  public getLoggedIn() {
+    return this.loggedIn.asReadonly();
+  }
+
   public getToken(): Signal<string | null> {
     return this.token.asReadonly();
   }

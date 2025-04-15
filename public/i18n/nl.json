@@ -1,7 +1,9 @@
 {
   "header": {
     "login": "Inloggen",
-    "register": "Registreren"
+    "register": "Registreren",
+    "account": "Profiel",
+    "logout": "Uitloggen"
   },
 
   "switch-language": {
