@@ -1,0 +1,11 @@
+{
+  "header": {
+    "login": "Inloggen",
+    "register": "Registreren"
+  },
+
+  "switch-language":{
+    "switchToNL": "Nederlands",
+    "switchToEN": "Engels"
+  }
+}
