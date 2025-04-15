@@ -1,8 +1,14 @@
 <section id="profile-section">
   <h1>{{ 'user-page.myProfile' | translate }}</h1>
-  <p>{{ 'user-page.faction' | translate }}</p>
+  <p>{{ 'user-page.faction' | translate }} {{profile?.faction}}</p>
+  <h2>{{'user-page.reservation' | translate}}</h2>
+  @if (reservations){
+    @for (reservation of reservations  ; track reservation.id){
+      <app-reservation-card reservationNumber="{{reservation.id}}" [startTime]="reservation.startTime" [endTime]="reservation.endTime" [shipId]="reservation.spaceShip?.id" [dockLevel]="reservation.dock.level" [dockSize]="reservation.dock.size" [dockNumber]="reservation.dock.dockNummer" shipImg="{{reservation.spaceShip?.imageUrl}}"/>
+    }
+  }
   <h2>{{ 'user-page.myShip' | translate }}</h2>
-  @for (ships of profile?.spaceShips ; track ships.spaceshipId){
-  <app-ship-card ShipName="{{ships.type}}" ShipSize="{{ships.size}}" ShipType="{{ships.type}}" ShipImg="{{ships.imageUrl}}"/>
+  @for (ships of profile?.spaceShips ; track ships.id){
+  <app-ship-card [ShipId]=ships.id ShipSize="{{ships.size}}" ShipType="{{ships.type}}" ShipImg="{{ships.imageUrl}}"/>
   }
 </section>
