@@ -1,14 +1,10 @@
-#homepage {
-  padding-top: 10vh;
-}
-
-
 h1 {
   color: #ffe711;
   font-size: 4rem;
   display: flex;
   justify-self: center;
   text-align: center;
+  padding-top: 3rem;
 }
 
 h2 {
@@ -20,7 +16,7 @@ h2 {
 }
 
 a {
-  margin-top: 8rem;
+  margin-top: 10rem;
   background-color: #ffe711;
   color: #040404;
   display: flex;
@@ -34,7 +30,8 @@ a:active {
 }
 
 #welcome-screen {
-  height: 90vh;
+  height: 89.8vh;
+  justify-content: center;
   background-color: #040404;
   background-image: url("https://i.ibb.co/DgHMDgGr/ruimteschip.png");
   background-repeat: no-repeat;
