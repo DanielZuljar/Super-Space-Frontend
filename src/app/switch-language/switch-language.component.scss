@@ -1,0 +1,25 @@
+$yellow: rgb(255, 231, 17);
+$yellow-light: rgb(255, 241, 85);
+$yellow-dark: rgb(230, 208, 15);
+
+$bg-dark: #000000;
+$bg-gray: #1a1a1a;
+$bg-gray-light: #262626;
+
+div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button {
+  width: 20%;
+  background: rgb(0, 0, 0, 0);
+  color: $bg-dark;
+  border: none;
+  font-size: 0.6rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}

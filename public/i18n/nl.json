@@ -1,10 +1,12 @@
 {
   "header": {
     "login": "Inloggen",
-    "register": "Registreren"
+    "register": "Registreren",
+    "account": "Profiel",
+    "logout": "Uitloggen"
   },
 
-  "switch-language":{
+  "switch-language": {
     "switchToNL": "Nederlands",
     "switchToEN": "Engels"
   },
@@ -13,5 +15,9 @@
     "myProfile": "Mijn profiel",
     "faction": "Factie:",
     "myShip": "Mijn schepen:"
+  },
+
+  "homepage": {
+    "reserve": "Reserveer een dock"
   }
 }

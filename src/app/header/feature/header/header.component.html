@@ -1,8 +1,19 @@
 <nav>
-  <img src="https://i.ibb.co/hFLYbstJ/image-removebg-preview-1.png" [routerLink]="['/']" alt="Logo van Super Space">
-  <li>
-    <a [routerLink]="['/login']">{{'header.login' | translate}}</a>
-    <a [routerLink]="['/register']">{{'header.register' | translate}}</a>
-  </li>
-
+  <img
+    src="https://i.ibb.co/hFLYbstJ/image-removebg-preview-1.png"
+    [routerLink]="['/']"
+    alt="Logo van Super Space"
+  />
+  @if(loggedIn()){
+    <li>
+      <a [routerLink]="['/user']">{{ "header.account" | translate }}</a>
+      <a [routerLink]="['/']" (click)="onLogout()">{{ "header.logout" | translate }}</a>
+    </li>
+  } @else {
+    <li>
+      <a [routerLink]="['/login']">{{ "header.login" | translate }}</a>
+      <a [routerLink]="['/register']">{{ "header.register" | translate }}</a>
+    </li>
+  }
 </nav>
+<app-language-selector> </app-language-selector>

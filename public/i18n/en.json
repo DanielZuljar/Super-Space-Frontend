@@ -1,7 +1,9 @@
 {
   "header": {
     "login": "Login",
-    "register": "Register"
+    "register": "Register",
+    "account": "Profile",
+    "logout": "Logout"
   },
 
   "switch-language":{
@@ -13,5 +15,9 @@
     "myProfile": "My profile",
     "faction": "Faction:",
     "myShip": "My ships:"
+  },
+
+  "homepage": {
+    "reserve": "Book a dock"
   }
 }

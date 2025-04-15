@@ -1,0 +1,15 @@
+.switchlanguage-bar {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: #ffe711;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffe711,
+    #ffe711 10px,
+    rgb(230, 208, 15) 10px,
+    rgb(230, 208, 15) 20px
+  );
+  color: white;
+  text-align: center;
+}
