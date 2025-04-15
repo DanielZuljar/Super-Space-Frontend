@@ -1,7 +1,7 @@
 import {HttpHandlerFn, HttpRequest} from '@angular/common/http';
 import {inject} from '@angular/core';
 import {LoginService} from '../services/login.service';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../environments/environment';
 
 export function AuthorizationInterceptor(request: HttpRequest<any>, next: HttpHandlerFn): any {
   const loginService = inject(LoginService);
