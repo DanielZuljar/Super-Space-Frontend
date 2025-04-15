@@ -6,7 +6,7 @@ export interface spaceship{
   profile: Profile;
   size: string;
   type: string;
-  image_url: string;
+  imageUrl: string;
   dangerous_cargo: boolean;
   reservations: reservation[]
 }

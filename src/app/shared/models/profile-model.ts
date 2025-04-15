@@ -6,5 +6,5 @@ export interface Profile {
   username: string;
   password: string;
   faction: string;
-  ships: spaceship[];
+  spaceShips: spaceship[];
 }
