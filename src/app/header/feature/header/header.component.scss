@@ -1,11 +1,14 @@
 nav {
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
   display: flex;
   align-items: center;
   height: 10vh;
   width: 100%;
   background-color: #040404;
   z-index: 1;
-  max-width: 99.8%;
+  max-width: 100%;
   gap: 2rem;
   color: white;
   border-bottom: 2px solid #ffe711;
@@ -17,7 +20,7 @@ img {
   margin-left: -10rem;
   margin-right: auto;
   cursor: pointer;
-  scale: 30%
+  scale: 30%;
 }
 
 li {
