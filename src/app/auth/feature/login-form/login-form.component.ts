@@ -1,11 +1,48 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import passwordValidator from '../register-form/passwordValidator';
+import { LoginService } from '../../../../shared/services/login.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-form',
-  imports: [],
+  imports: [
+    ReactiveFormsModule
+  ],
   templateUrl: './login-form.component.html',
   styleUrl: './login-form.component.scss'
 })
 export class LoginFormComponent {
+  private loginService = inject(LoginService);
+  private destroyRef = inject(DestroyRef);
+  private router = inject(Router);
 
+  protected loginForm = new FormGroup({
+    "username": new FormControl('', [Validators.required]),
+    "password": new FormControl('', [Validators.required, Validators.minLength(8), passwordValidator.passwordValidation]),
+  });
+
+  protected get username() {
+    return this.loginForm.controls.username;
+  }
+
+  protected get password() {
+    return this.loginForm.controls.password;
+  }
+
+  protected onSubmit() {
+    const subscription = this.loginService.login({
+      username: this.username.value || '',
+      password: this.password.value || '',
+    }).subscribe({
+      next: () => {
+        this.router.navigateByUrl('/');
+      },
+      error: () => {
+
+      }
+    });
+
+   this.destroyRef.onDestroy(()=>subscription.unsubscribe());
+  }
 }

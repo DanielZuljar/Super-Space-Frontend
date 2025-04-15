@@ -28,7 +28,7 @@ export class LoginService {
   }
 
   public login(loginDTO: LoginDTO): Observable<LoginResponse> {
-    return this.httpClient.post<LoginResponse>(`${environment.API_URL}/login`, loginDTO)
+    return this.httpClient.post<LoginResponse>(`${environment.API_URL}/auth/login`, loginDTO)
       .pipe(
         tap(loginResponse => {
           if (loginResponse) {
@@ -39,7 +39,7 @@ export class LoginService {
   }
 
   public register(registerDTO: RegisterDTO): Observable<LoginResponse> {
-    return this.httpClient.post<LoginResponse>(`${environment.API_URL}/register`, registerDTO)
+    return this.httpClient.post<LoginResponse>(`${environment.API_URL}/auth/register`, registerDTO)
       .pipe(
         tap(loginResponse => {
           if (loginResponse) {
