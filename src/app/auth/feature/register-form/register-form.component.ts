@@ -3,6 +3,8 @@ import {NgIf} from '@angular/common';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Router} from '@angular/router';
 import passwordValidator from './passwordValidator';
+// import {LoginService} from '../../../../shared/services/login.service';
+
 
 class AuthService {
 }
@@ -18,15 +20,20 @@ class AuthService {
 })
 export class RegisterFormComponent {
 
-  constructor(private router: Router) {
-  }
+
+  // constructor(private router: Router, private loginService: LoginService) {
+  // }
+
 
   protected registerForm = new FormGroup({
-    "email": new FormControl("", [Validators.required, Validators.email]),
-    "password": new FormControl("", [Validators.required, Validators.minLength(8), passwordValidator.passwordValidation]),
-    "firstName": new FormControl("", [Validators.required, Validators.minLength(2)]),
-    "lastName": new FormControl("", [Validators.required, Validators.minLength(2)]),
+    "password": new FormControl("", [Validators.required, Validators.minLength(10), passwordValidator.passwordValidation]),
+    "username": new FormControl("", [Validators.required, Validators.minLength(2)]),
+
   });
+
+  get firstName() {
+    return this.registerForm.get("username")
+  }
 
   onSubmit() {
 
@@ -36,12 +43,28 @@ export class RegisterFormComponent {
 
     if (this.registerForm.valid) {
       const userData = {
-        email: this.registerForm.value.email,
+
         password: this.registerForm.value.password,
-        firstName: this.registerForm.value.firstName,
-        lastName: this.registerForm.value.lastName
+        username: this.registerForm.value.username,
+
       };
 
+      //   this.loginService.register(userData).subscribe({
+      //     next: (response) => {
+      //       console.log("User registered successfully:", response);
+      //       this.router.navigate(['/user']);
+      //     },
+      //     error: (error) => {
+      //       console.error("registration error:", error);
+      //     }
+      //   });
+      //
+      //   this.registerForm.reset();
+      // }
     }
+
   }
 }
+
+
+
