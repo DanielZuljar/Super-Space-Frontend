@@ -1,0 +1,76 @@
+<div class="create-ship-container">
+  <form
+    [formGroup]="createShipForm"
+    class="create-ship-form"
+    (ngSubmit)="onSubmit()"
+  >
+    <div class="form-header">
+      <h2>Create New Ship</h2>
+    </div>
+
+    <div class="form-content">
+      <div class="form-group">
+        <label>Ship Size</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" formControlName="size" value="S" checked />
+            <span>Small (S)</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" formControlName="size" value="M" />
+            <span>Medium (M)</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" formControlName="size" value="L" />
+            <span>Large (L)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ship-type">Ship Type</label>
+        <select id="ship-type" formControlName="type" required>
+          <option value="" disabled selected>Select ship type</option>
+          <option value="civilian">Civilian</option>
+          <option value="cargo">Cargo</option>
+          <option value="trade">Trade</option>
+          <option value="military">Military</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="image-link">Image Link</label>
+        <input
+          type="text"
+          id="image-link"
+          formControlName="imageLink"
+          placeholder="https://example.com/ship.jpg"
+          required
+        />
+        <small
+          *ngIf="createShipForm.get('imageLink')?.errors?.['pattern']"
+          class="error-message"
+        >
+          enter a valid URL starting with http:// or https://
+        </small>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <input
+          type="checkbox"
+          id="dangerous-cargo"
+          formControlName="dangerousCargo"
+        />
+        <label for="dangerous-cargo">Carrying dangerous cargo</label>
+      </div>
+
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="!createShipForm.valid"
+      >
+        Create Ship
+      </button>
+    </div>
+  </form>
+</div>
