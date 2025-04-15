@@ -3,6 +3,7 @@ import { HomepageComponent } from './home/feature/homepage/homepage.component';
 import { ReservationPageComponent } from './reservation/feature/reservation-page/reservation-page.component';
 import { LoginFormComponent } from './auth/feature/login-form/login-form.component';
 import { RegisterFormComponent } from './auth/feature/register-form/register-form.component';
+import {UserPageComponent} from './userpage/feature/user-page/user-page.component';
 
 export const routes: Routes = [
   {
@@ -21,4 +22,8 @@ export const routes: Routes = [
     path: 'register',
     component: RegisterFormComponent,
   },
+  {
+    path: 'user',
+    component: UserPageComponent,
+  }
 ];
