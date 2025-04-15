@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSelectorComponent } from '../../ui/language-selector/language-selector.component';
-import { LoginService } from '../../../../shared/services/login.service';
+import { LoginService } from '../../../shared/services/login.service';
 
 @Component({
   selector: 'app-header',

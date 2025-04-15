@@ -1,16 +1,19 @@
 import { Component, DestroyRef, inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import passwordValidator from '../register-form/passwordValidator';
-import { LoginService } from '../../../../shared/services/login.service';
+import { LoginService } from '../../../shared/services/login.service';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-form',
-  imports: [
-    ReactiveFormsModule
-  ],
+  imports: [ReactiveFormsModule],
   templateUrl: './login-form.component.html',
-  styleUrl: './login-form.component.scss'
+  styleUrl: './login-form.component.scss',
 })
 export class LoginFormComponent {
   private loginService = inject(LoginService);
@@ -18,8 +21,12 @@ export class LoginFormComponent {
   private router = inject(Router);
 
   protected loginForm = new FormGroup({
-    "username": new FormControl('', [Validators.required]),
-    "password": new FormControl('', [Validators.required, Validators.minLength(8), passwordValidator.passwordValidation]),
+    username: new FormControl('', [Validators.required]),
+    password: new FormControl('', [
+      Validators.required,
+      Validators.minLength(8),
+      passwordValidator.passwordValidation,
+    ]),
   });
 
   protected get username() {
@@ -31,18 +38,18 @@ export class LoginFormComponent {
   }
 
   protected onSubmit() {
-    const subscription = this.loginService.login({
-      username: this.username.value || '',
-      password: this.password.value || '',
-    }).subscribe({
-      next: () => {
-        this.router.navigateByUrl('/');
-      },
-      error: () => {
+    const subscription = this.loginService
+      .login({
+        username: this.username.value || '',
+        password: this.password.value || '',
+      })
+      .subscribe({
+        next: () => {
+          this.router.navigateByUrl('/');
+        },
+        error: () => {},
+      });
 
-      }
-    });
-
-   this.destroyRef.onDestroy(()=>subscription.unsubscribe());
+    this.destroyRef.onDestroy(() => subscription.unsubscribe());
   }
 }

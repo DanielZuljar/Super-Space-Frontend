@@ -2,13 +2,12 @@ import { inject, Injectable, Signal, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { LoginResponse } from '../models/login-response-model';
 import { Observable, tap } from 'rxjs';
-import { environment } from '../../environments/environment';
+import { environment } from '../../../environments/environment';
 import { RegisterDTO } from '../models/dto/register-dto-model';
 import { LoginDTO } from '../models/dto/login-dto-model';
 
-
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LoginService {
   private httpClient = inject(HttpClient);
@@ -32,9 +31,10 @@ export class LoginService {
   }
 
   public login(loginDTO: LoginDTO): Observable<LoginResponse> {
-    return this.httpClient.post<LoginResponse>(`${environment.API_URL}/auth/login`, loginDTO)
+    return this.httpClient
+      .post<LoginResponse>(`${environment.API_URL}/auth/login`, loginDTO)
       .pipe(
-        tap(loginResponse => {
+        tap((loginResponse) => {
           if (loginResponse) {
             this.setToken(loginResponse.token);
           }
@@ -43,9 +43,10 @@ export class LoginService {
   }
 
   public register(registerDTO: RegisterDTO): Observable<LoginResponse> {
-    return this.httpClient.post<LoginResponse>(`${environment.API_URL}/auth/register`, registerDTO)
+    return this.httpClient
+      .post<LoginResponse>(`${environment.API_URL}/auth/register`, registerDTO)
       .pipe(
-        tap(loginResponse => {
+        tap((loginResponse) => {
           if (loginResponse) {
             this.setToken(loginResponse.token);
           }
