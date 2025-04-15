@@ -3,7 +3,10 @@
     <section id="welcome-text">
       <h1>Park among<br>the stars.</h1>
       <h2>Because democracy knows no bounds.</h2>
-      <a [routerLink]="['/register']">{{'header.register' | translate}}</a>
+      <div class="button-group">
+        <a [routerLink]="['/register']">{{'header.register' | translate}}</a>
+        <a [routerLink]="['/dockmap']">{{'homepage.reserve' | translate}}</a>
+      </div>
     </section>
   </section>
 </section>

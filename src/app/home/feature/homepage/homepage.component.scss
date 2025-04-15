@@ -1,3 +1,12 @@
+#welcome-screen {
+  height: 89.8vh;
+  justify-content: center;
+  background-color: #040404;
+  background-image: url("https://i.ibb.co/DgHMDgGr/ruimteschip.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 h1 {
   color: #ffe711;
   font-size: 4rem;
@@ -15,26 +24,33 @@ h2 {
   margin-top: 1.5rem;
 }
 
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap; // Zorgt dat knoppen onder elkaar komen op kleinere schermen
+  margin-top: 4rem;
+}
+
 a {
-  margin-top: 10rem;
   background-color: #ffe711;
   color: #040404;
-  display: flex;
-  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.8rem 4rem;
   cursor: pointer;
   text-decoration: none;
-}
+  font-weight: bold;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease;
 
-a:active {
-  background-color: #fff067;
-}
+  &:active {
+    background-color: #fff067;
+  }
 
-#welcome-screen {
-  height: 89.8vh;
-  justify-content: center;
-  background-color: #040404;
-  background-image: url("https://i.ibb.co/DgHMDgGr/ruimteschip.png");
-  background-repeat: no-repeat;
-  background-size: cover;
+  @media (max-width: 500px) {
+    width: 100%;
+    justify-content: center;
+  }
 }
