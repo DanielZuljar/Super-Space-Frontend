@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ProfileService } from './../../../shared/services/profile.service';
+import { ProfileService} from '../../../shared/services/profile.service';
 import { Component, OnInit } from '@angular/core';
 import {
   FormBuilder,
@@ -53,6 +53,7 @@ export class CreateShipComponent implements OnInit {
 
       const spaceShipDTO = {
         size: formValue.size,
+        name: formValue.name,
         type: formValue.type,
         imageUrl: formValue.imageLink,
         dangerousCargo: formValue.dangerousCargo,

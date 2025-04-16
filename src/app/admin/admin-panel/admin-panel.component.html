@@ -1,8 +1,24 @@
+
+<div class="admin-panel">
 <div *ngIf="loginService.getIsAdmin()(); else noAccess">
   <h1>{{'admin.welcome' | translate}}</h1>
 
   <a [routerLink]="['/dock-management']">{{'admin.dockmanagement' | translate}}</a>
 
+    <button (click)="loadAllReservations()" *ngIf="isAdmin()">
+      Load All Upcoming Reservations
+    </button>
+
+    <div *ngIf="reservations() as resList">
+      <h3>Reservations:</h3>
+      <ul>
+        <li *ngFor="let res of resList">
+          {{ res.spaceShip.name }} reserved at {{ res.dock.dockNummer }} from
+          {{ res.startTime }} to {{ res.endTime }}
+        </li>
+      </ul>
+    </div>
+  </div>
 </div>
 
 <ng-template #noAccess>

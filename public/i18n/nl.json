@@ -52,6 +52,8 @@
     "image": "Afbeelding (URL)",
     "image-error": "Afbeelding URL ontbreekt",
     "cargo": "Vervoert gevaarlijke vracht",
-    "button": "Registreren"
+    "button": "Registreren",
+    "ship-name": "Naam",
+    "ship-name-error": "Naam van schip ontbreekt."
   }
 }
