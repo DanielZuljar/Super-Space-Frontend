@@ -1,0 +1,209 @@
+.create-ship-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background-color: #111;
+  padding: 1rem;
+}
+
+.create-ship-form {
+  width: 100%;
+  max-width: 600px;
+  background-color: #000000;
+  border: 2px solid rgb(255, 231, 17);
+  display: flex;
+  flex-direction: column;
+}
+
+.form-header {
+  background-color: rgb(255, 231, 17);
+  padding: 1.25rem;
+  text-align: center;
+
+  h2 {
+    color: #000000;
+    margin: 0;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+}
+
+.form-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+
+  label {
+    display: block;
+    color: rgb(255, 231, 17);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #1a1a1a;
+    border: 1px solid rgb(255, 231, 17);
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+
+    &::placeholder {
+      color: #aaa;
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: rgb(255, 241, 85);
+      background-color: #262626;
+    }
+  }
+}
+
+.radio-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  input {
+    display: none;
+
+    &:checked + span {
+      background-color: rgb(255, 231, 17);
+      color: #000000;
+    }
+  }
+
+  span {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: #1a1a1a;
+    border: 1px solid rgb(255, 231, 17);
+    color: rgb(255, 231, 17);
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #262626;
+    }
+  }
+}
+
+select {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #1a1a1a;
+  border: 1px solid rgb(255, 231, 17);
+  color: white;
+  font-size: 1rem;
+  appearance: none;
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+
+  &:focus {
+    outline: none;
+    border-color: rgb(255, 241, 85);
+    background-color: #262626;
+  }
+
+  option {
+    background-color: #000000;
+  }
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: rgb(255, 231, 17);
+    cursor: pointer;
+  }
+
+  label {
+    margin: 0;
+    cursor: pointer;
+  }
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: rgb(255, 231, 17);
+  color: #000000;
+  border: none;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  margin-top: auto;
+
+  &:hover {
+    background-color: rgb(230, 208, 15);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    background-color: #666;
+    cursor: not-allowed;
+  }
+}
+
+.error-message {
+  color: #ff4444;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .create-ship-form {
+    max-width: 650px;
+  }
+
+  .form-content {
+    padding: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.75rem;
+
+    input {
+      padding: 0.85rem;
+    }
+  }
+
+  .submit-btn {
+    padding: 0.85rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .radio-group {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
