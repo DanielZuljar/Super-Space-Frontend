@@ -1,8 +1,11 @@
 import {Component, Input} from '@angular/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-ship-card',
-  imports: [],
+  imports: [
+    TranslatePipe
+  ],
   templateUrl: './ship-card.component.html',
   styleUrl: './ship-card.component.scss'
 })

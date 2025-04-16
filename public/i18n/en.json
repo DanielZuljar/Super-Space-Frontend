@@ -7,6 +7,17 @@
     "adminpanel": "Admin panel"
   },
 
+  "reservation-card": {
+    "reservatienummer": "Reservation number #",
+    "start": "Starttime",
+    "end": "Endtime",
+    "registered": "Registered ship number:",
+    "nummer": "Dock number: ",
+    "niveau": "Dock level: ",
+    "grootte": "Dock size: ",
+    "type": "Type ship: "
+  },
+
   "create-ship": {
     "title": "Create New Ship",
     "size": "Ship size",

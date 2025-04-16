@@ -7,6 +7,17 @@
     "adminpanel": "Admin paneel"
   },
 
+  "reservation-card": {
+    "reservatienummer": "Reservatienummer #",
+    "start": "Starttijd",
+    "end": "Stoptijd",
+    "registered": "Geregistreerd schipnummer:",
+    "nummer": "Haven nummer: ",
+    "niveau": "Haven niveau: ",
+    "grootte": "Haven grootte: ",
+    "type": "Type schip: "
+  },
+
   "create-ship": {
     "title": "Creeër nieuw schip",
     "size": "Ship grootte",
