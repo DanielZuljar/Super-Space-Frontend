@@ -1,10 +1,13 @@
 import {Component, inject, Input} from '@angular/core';
 import {reservation} from '../../../../shared/models/reservation-model';
 import {ReservationService} from '../../../../shared/services/reservation.service';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-reservation-card',
-  imports: [],
+  imports: [
+    TranslatePipe
+  ],
   templateUrl: './reservation-card.component.html',
   styleUrl: './reservation-card.component.scss'
 })

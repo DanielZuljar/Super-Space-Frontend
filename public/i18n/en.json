@@ -7,6 +7,35 @@
     "adminpanel": "Admin panel"
   },
 
+  "reservation-card": {
+    "reservatienummer": "Reservation number #",
+    "start": "Starttime",
+    "end": "Endtime",
+    "registered": "Registered ship number:",
+    "nummer": "Dock number: ",
+    "niveau": "Dock level: ",
+    "grootte": "Dock size: ",
+    "type": "Type ship: "
+  },
+
+  "create-ship": {
+    "title": "Create New Ship",
+    "size": "Ship size",
+    "small": "Small (S)",
+    "medium": "Medium (M)",
+    "large": "Large (L)",
+    "type": "Ship type",
+    "selecteer": "Select ship type",
+    "link": "Image Link",
+    "cargo": "Carrying dangerous cargo",
+    "create": "Create Ship"
+  },
+
+  "footer": {
+    "text": "Welcome Hell Diver, do you want a secured dock for your Space Ship? Here you can book one!, Have fun and keep safe."
+  },
+
+
   "switch-language":{
     "switchToNL": "Dutch",
     "switchToEN": "English"
@@ -20,13 +49,21 @@
   },
 
   "homepage": {
-    "reserve": "Book a dock"
+    "reserve": "Book a dock",
+    "park-among": "Park among",
+    "the-stars": "the stars.",
+    "democracy": "Because democracy knows no bounds."
   },
 
   "admin": {
     "welcome": "Welcome to the admin panel.",
     "dockmanagement": "Dock Management",
-    "error": "Access denied, you are not an admin."
+    "error": "Access denied, you are not an admin.",
+    "loadupcoming": "Load All Upcoming Reservations",
+    "reservations": "Reservations:",
+    "reservedAt": "Reserved at",
+    "van": "from",
+    "until": "until"
   },
 
   "login":{
