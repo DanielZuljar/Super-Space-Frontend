@@ -1,6 +1,9 @@
 
 <div *ngIf="loginService.getIsAdmin()(); else noAccess">
   <h1>Welcome to the Admin Panel</h1>
+
+  <a [routerLink]="['/dock-management']">dock Management</a>
+
 </div>
 
 <ng-template #noAccess>
