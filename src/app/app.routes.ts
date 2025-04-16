@@ -9,12 +9,24 @@ import {CreateShipComponent} from './userpage/feature/create-ship/create-ship.co
 import {AdminPanelComponent} from './admin/admin-panel/admin-panel.component';
 import {inject} from '@angular/core';
 import {LoginService} from './shared/services/login.service';
+import {DockManagementComponent} from './admin/dock-management/dock-management.component';
 
 const isAdmin: CanMatchFn = (route, segments) => {
   const loginService = inject(LoginService);
   const router = inject(Router);
 
   if (!loginService.getIsAdmin()()) {
+    return new RedirectCommand(router.parseUrl('/'));
+  }
+
+  return true
+}
+
+const isUser: CanMatchFn = (route, segments) => {
+  const loginService = inject(LoginService);
+  const router = inject(Router);
+
+  if (!loginService.getLoggedIn()()) {
     return new RedirectCommand(router.parseUrl('/'));
   }
 
@@ -46,6 +58,7 @@ export const routes: Routes = [
   {
     path: 'user',
     component: UserPageComponent,
+    canMatch: [isUser]
 
   },
   { path: 'admin',
@@ -56,4 +69,7 @@ export const routes: Routes = [
     path: 'user/add-ship',
     component: CreateShipComponent,
   },
+
+  {path: 'dock-management', component: DockManagementComponent},
+
 ];
