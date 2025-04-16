@@ -1,3 +1,4 @@
+// login.service.ts
 import { inject, Injectable, Signal, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { LoginResponse } from '../models/login-response-model';
@@ -13,6 +14,7 @@ export class LoginService {
   private httpClient = inject(HttpClient);
   private loggedIn = signal<boolean>(false);
   private token = signal<string | null>(null);
+  private isAdmin = signal<boolean>(false);
 
   constructor() {
     this.loadTokenFromLocalStorage();
@@ -30,6 +32,10 @@ export class LoginService {
     return this.token.asReadonly();
   }
 
+  public getIsAdmin() {
+    return this.isAdmin.asReadonly();
+  }
+
   public login(loginDTO: LoginDTO): Observable<LoginResponse> {
     return this.httpClient
       .post<LoginResponse>(`${environment.API_URL}/auth/login`, loginDTO)
@@ -37,6 +43,7 @@ export class LoginService {
         tap((loginResponse) => {
           if (loginResponse) {
             this.setToken(loginResponse.token);
+            this.isAdmin.set(loginResponse.isAdmin);
           }
         })
       );
@@ -58,6 +65,7 @@ export class LoginService {
     this.token.set(null);
     localStorage.removeItem('token');
     this.loggedIn.set(false);
+    this.isAdmin.set(false);
   }
 
   private loadTokenFromLocalStorage(): void {
@@ -71,5 +79,9 @@ export class LoginService {
     this.token.set(token);
     localStorage.setItem('token', token);
     this.loggedIn.set(true);
+  }
+
+  setIsAdmin(isAdmin: boolean) {
+    this.isAdmin.set(isAdmin);
   }
 }
