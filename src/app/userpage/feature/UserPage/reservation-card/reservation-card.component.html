@@ -1,0 +1,13 @@
+<section id="ship-card">
+  <img src="{{shipImg}}" width="220" height="219">
+  <section id="ship-image-card">
+    <p id="ship-title">Reservatienummer #{{reservationNumber}}</p>
+    <p class="ship-info">Starttijd: {{startTime}}</p>
+    <p class="ship-info">Endtime: {{endTime}}</p>
+    <p class="ship-info">Geregistreerd schipnummer: {{shipId}}</p>
+    <p class="ship-info">Dock nummer: {{dockNumber}}</p>
+    <p class="ship-info">Dock niveau: {{dockLevel}}</p>
+    <p class="ship-info">Dock grootte: {{dockSize}}</p>
+    <button (click)="cancelReservation(reservationNumber)">Delete reservation</button>
+  </section>
+</section>

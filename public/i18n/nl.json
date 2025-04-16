@@ -14,7 +14,8 @@
   "user-page": {
     "myProfile": "Mijn profiel",
     "faction": "Factie:",
-    "myShip": "Mijn schepen:"
+    "myShip": "Mijn schepen:",
+    "reservation": "Mijn reservaties:"
   },
 
   "homepage": {
