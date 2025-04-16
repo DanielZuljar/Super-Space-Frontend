@@ -3,7 +3,7 @@
 <div *ngIf="loginService.getIsAdmin()(); else noAccess">
   <h1>{{'admin.welcome' | translate}}</h1>
 
-  <a [routerLink]="['/dock-management']">{{'admin.dockmanagement' | translate}}</a>
+  <a id="dockManagmentLink" [routerLink]="['/dock-management']">{{'admin.dockmanagement' | translate}}</a>
 
   <button *ngIf="isAdmin()" (click)="loadAllReservations()">
     Load All Upcoming Reservations
