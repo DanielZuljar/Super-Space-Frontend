@@ -36,6 +36,13 @@ export class DockMapComponent implements OnInit {
   }
 
   reserve(id: number) {
-    alert("Dock level: "  + this.dockLevel + " Dock Id: " + id);
+    for (const dock of this.docks) {
+      console.log(dock.id)
+      if (dock.id === id) {
+        alert(" Dock Id: " + id);
+      }
+    }
+
   }
+
 }

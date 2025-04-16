@@ -6,6 +6,12 @@ $bg-dark: #000000;
 $bg-gray: #1a1a1a;
 $bg-gray-light: #262626;
 
+.dock-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10rem;
+}
+
 .harbor {
   position: relative;
   width: 90vmin;

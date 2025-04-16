@@ -2,7 +2,7 @@ import {reservation} from './reservation-model';
 import {maintenance} from './maintenance-model';
 
 export interface dock{
-  dockId: number;
+  id: number;
   level: number;
   dock_number: number;
   size: string;
