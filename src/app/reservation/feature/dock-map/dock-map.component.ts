@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import { DockService } from '../../../shared/services/dock.service';
 import { dock } from '../../../shared/models/dock-model';
 
@@ -9,6 +9,7 @@ import { dock } from '../../../shared/models/dock-model';
   styleUrl: './dock-map.component.scss',
 })
 export class DockMapComponent implements OnInit {
+  @Input() dockLevel? : number;
   constructor(private dockService: DockService) {}
   protected docks: dock[] = [];
 

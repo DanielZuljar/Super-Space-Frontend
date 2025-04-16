@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
+import {DockMapComponent} from '../dock-map/dock-map.component';
 
 @Component({
   selector: 'app-reservation-page',
-  imports: [],
+  imports: [
+    DockMapComponent
+  ],
   templateUrl: './reservation-page.component.html',
   styleUrl: './reservation-page.component.scss'
 })

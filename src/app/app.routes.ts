@@ -13,12 +13,8 @@ export const routes: Routes = [
     component: HomepageComponent,
   },
   {
-    path: 'reservation',
-    component: ReservationPageComponent,
-  },
-  {
     path: 'dockmap',
-    component: DockMapComponent,
+    component: ReservationPageComponent,
   },
   {
     path: 'login',
