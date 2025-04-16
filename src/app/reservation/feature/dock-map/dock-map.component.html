@@ -1,6 +1,6 @@
 <div class="dock-container">
   <div class="harbor">
-    <p>Dock level: 1</p>
+    <p>{{ 'dock-map.docklevel' | translate }}: 1</p>
     <div class="dock L left" [ngClass]="{'unavailable': !isDockAvailable(10)}" (click)="reserve(10)">L</div>
     <div class="dock L right" [ngClass]="{'unavailable': !isDockAvailable(4)}" (click)="reserve(4)">L</div>
 
@@ -24,7 +24,7 @@
   </div>
 
   <div class="harbor">
-    <p>Dock level: 2</p>
+    <p>{{ 'dock-map.docklevel' | translate }}: 2</p>
     <div class="dock L left" [ngClass]="{'unavailable': !isDockAvailable(22)}" (click)="reserve(22)">L</div>
     <div class="dock L right" [ngClass]="{'unavailable': !isDockAvailable(16)}" (click)="reserve(16)">L</div>
 
