@@ -1,1 +1,11 @@
-<p>dock-management works!</p>
+<h1>Docks</h1>
+<ul>
+  @for(maintenance of allMaintenance(); track maintenance.id) {
+    <li>
+      <p>
+        {{maintenance.dock.level + '-' + maintenance.dock.dockNummer}}
+        {{maintenance.startTime | date}}
+      </p>
+    </li>
+  }
+</ul>
