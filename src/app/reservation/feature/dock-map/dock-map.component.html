@@ -1,20 +1,19 @@
 <div class="harbor">
   <p>Dock level: {{dockLevel}}</p>
-  <div class="dock L left" (click)="reserve('L', 1)">L</div>
-  <div class="dock L right" (click)="reserve('L', 2)">L</div>
+  <div class="dock L left" (click)="reserve(10)">L</div
+  ><div class="dock L right" (click)="reserve( 4)">L</div>
 
-  <div class="dock M top-center" (click)="reserve('M', 1)">M</div>
-  <div class="dock M bottom-center" (click)="reserve('M', 2)">M</div>
+  <div class="dock M top-center" (click)="reserve(1)">M</div>
+  <div class="dock M bottom-center" (click)="reserve(7)">M</div>
 
-  <div class="dock S top-left" (click)="reserve('S', 1)">S</div>
-  <div class="dock S top-mid-left" (click)="reserve('S', 2)">S</div>
-  <div class="dock S top-mid-right" (click)="reserve('S', 3)">S</div>
-  <div class="dock S top-right" (click)="reserve('S', 4)">S</div>
-
-  <div class="dock S bottom-left" (click)="reserve('S', 5)">S</div>
-  <div class="dock S bottom-mid-left" (click)="reserve('S', 6)">S</div>
-  <div class="dock S bottom-mid-right" (click)="reserve('S', 7)">S</div>
-  <div class="dock S bottom-right" (click)="reserve('S', 8)">S</div>
+  <div class="dock S top-left" (click)="reserve(11)">S</div>
+  <div class="dock S top-mid-left" (click)="reserve(12)">S</div>
+  <div class="dock S top-mid-right" (click)="reserve(2)">S</div>
+  <div class="dock S top-right" (click)="reserve(3)">S</div>
+  <div class="dock S bottom-left" (click)="reserve(9)">S</div>
+  <div class="dock S bottom-mid-left" (click)="reserve( 8)">S</div>
+  <div class="dock S bottom-mid-right" (click)="reserve(6)">S</div>
+  <div class="dock S bottom-right" (click)="reserve(5)">S</div>
 
   <img
     class="center-icon"

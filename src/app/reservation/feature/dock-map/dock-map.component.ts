@@ -35,7 +35,7 @@ export class DockMapComponent implements OnInit {
     })
   }
 
-  reserve(size: string, id: number) {
-    alert(`Reserving dock ${size}-${id}`);
+  reserve(id: number) {
+    alert("Dock level: "  + this.dockLevel + " Dock Id: " + id);
   }
 }
