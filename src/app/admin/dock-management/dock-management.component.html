@@ -1,11 +1,18 @@
 <h1>Docks</h1>
 <ul>
-  @for(maintenance of allMaintenance(); track maintenance.id) {
+  @for(dock of docks(); track dock.id) {
     <li>
-      <p>
-        {{maintenance.dock.level + '-' + maintenance.dock.dockNummer}}
-        {{maintenance.startTime | date}}
+      <p [class.selected]="selectedDock?.id === dock.id" (click)="selectDock(dock.id)" >
+        {{dock.level + '-' + dock.dockNummer}}
       </p>
     </li>
   }
 </ul>
+@if(selectedDock){
+  <app-maintenance-form [dockId]="selectedDock.id"/>
+  <ol>
+    @for(maintenance of selectedDockMaintenance(); track maintenance.id){
+      <app-maintenance [maintenance]="maintenance" (cancel)="cancelMaintenance($event)"/>
+    }
+  </ol>
+}
