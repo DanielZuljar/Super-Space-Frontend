@@ -124,7 +124,7 @@ $bg-gray-light: #262626;
     right: 18%;
   }
 
-  // Status colors
+
   &.reserved {
     background-color: #e74c3c;
     color: white;
@@ -140,6 +140,12 @@ $bg-gray-light: #262626;
     color: white;
     border-color: #2980b9;
   }
+
+
+  &.unavailable {
+    background-color: #e74c3c;
+    color: white;
+  }
 }
 
 .center-icon {
@@ -153,7 +159,7 @@ $bg-gray-light: #262626;
   max-height: 70px;
   min-width: 40px;
   min-height: 40px;
-  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.1));
   transition: all 0.3s ease;
 }
 
