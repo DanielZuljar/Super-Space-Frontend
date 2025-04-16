@@ -1,3 +1,11 @@
+$yellow: rgb(255, 231, 17);
+$yellow-light: rgb(255, 241, 85);
+$yellow-dark: rgb(230, 208, 15);
+
+$bg-dark: #000000;
+$bg-gray: #1a1a1a;
+$bg-gray-light: #262626;
+
 .harbor {
   position: relative;
   width: 90vmin;
@@ -6,22 +14,16 @@
   max-height: 500px;
   min-width: 300px;
   min-height: 300px;
-  border: 3px solid #2c3e50;
+  border: 3px solid $yellow;
   border-radius: 50%;
   margin: auto;
-  background-color: #f8f9fa;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-
-  &:hover {
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
-  }
+  background-color: $bg-gray;
 }
 
 .dock {
   position: absolute;
-  background-color: #ffffff;
-  border: 2px solid #34495e;
+  background-color: $bg-dark;
+  border: 2px solid $yellow;
   border-radius: 4px;
   text-align: center;
   font-weight: bold;
@@ -30,16 +32,9 @@
   align-items: center;
   justify-content: center;
   transition: all 0.2s ease;
-  color: #2c3e50;
+  color: $yellow;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 
-  &:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 10;
-  }
-
-  // Size classes
   &.S {
     width: 10%;
     height: 8%;
@@ -60,8 +55,6 @@
     text-orientation: mixed;
   }
 
-  // Position classes
-  // Large docks (left/right)
   &.left {
     top: 35%;
     left: 5%;
@@ -72,7 +65,6 @@
     right: 5%;
   }
 
-  // Medium docks (top/bottom)
   &.top-center {
     top: 2%;
     left: 50%;
@@ -85,8 +77,6 @@
     transform: translateX(-50%);
   }
 
-  // Small docks - consistent stepped arrangement
-  // Top-left quadrant
   &.top-left {
     top: 24%;
     left: 18%;
@@ -97,7 +87,6 @@
     left: 30%;
   }
 
-  // Top-right quadrant
   &.top-mid-right {
     top: 12%;
     right: 30%;
@@ -108,7 +97,6 @@
     right: 18%;
   }
 
-  // Bottom-left quadrant
   &.bottom-left {
     bottom: 24%;
     left: 18%;
@@ -161,13 +149,8 @@
   min-height: 40px;
   filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.2));
   transition: all 0.3s ease;
-
-  &:hover {
-    transform: translate(-50%, -50%) scale(1.1);
-  }
 }
 
-// Responsive adjustments
 @media (max-width: 600px) {
   .dock {
     &.S {
@@ -206,8 +189,6 @@
       height: 32%;
     }
 
-    // Adjust positions for small screens
-    // Top-left quadrant
     &.top-left {
       top: 22%;
       left: 16%;
@@ -218,7 +199,6 @@
       left: 28%;
     }
 
-    // Top-right quadrant
     &.top-mid-right {
       top: 10%;
       right: 28%;
@@ -229,7 +209,6 @@
       right: 16%;
     }
 
-    // Bottom-left quadrant
     &.bottom-left {
       bottom: 22%;
       left: 16%;
@@ -240,7 +219,6 @@
       left: 28%;
     }
 
-    // Bottom-right quadrant
     &.bottom-mid-right {
       bottom: 10%;
       right: 28%;
