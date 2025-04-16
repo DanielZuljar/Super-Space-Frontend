@@ -1,4 +1,4 @@
-import {spaceship} from './spaceship-model';
+import { spaceship } from './spaceship-model';
 
 export interface Profile {
   profileId: number;

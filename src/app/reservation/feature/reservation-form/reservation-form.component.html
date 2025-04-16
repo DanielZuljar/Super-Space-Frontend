@@ -1,0 +1,49 @@
+<div class="reservation-container">
+  <form class="reservation-form">
+    <div class="form-header">
+      <h2>Create Reservation</h2>
+    </div>
+
+    <div class="form-content">
+      <div class="form-group">
+        <label for="ship-id">Ship</label>
+        <select id="ship-id" required>
+          <option value="" disabled selected>Select your ship</option>
+          @for (ship of profile?.ships; track ship.spaceshipId){
+          <option [value]="ship.spaceshipId">
+            {{ ship.type }}
+          </option>
+          }
+        </select>
+      </div>
+
+      <div class="time-selection">
+        <div class="form-group">
+          <label for="start-time">Start Time</label>
+          <input
+            type="datetime-local"
+            id="start-time"
+            [min]="minStartTime"
+            [max]="maxStartTime"
+            required
+            (change)="validateTimes()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="end-time">End Time</label>
+          <input
+            type="datetime-local"
+            id="end-time"
+            [min]="minEndTime"
+            [max]="maxEndTime"
+            required
+            (change)="validateTimes()"
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Reserve Dock</button>
+    </div>
+  </form>
+</div>
