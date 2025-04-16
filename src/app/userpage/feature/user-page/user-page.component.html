@@ -4,7 +4,7 @@
   <h2>{{'user-page.reservation' | translate}}</h2>
   @if (reservations){
     @for (reservation of reservations  ; track reservation.id){
-      <app-reservation-card reservationNumber="{{reservation.id}}" [startTime]="reservation.startTime" [endTime]="reservation.endTime" [shipId]="reservation.spaceShip?.id" [dockLevel]="reservation.dock.level" [dockSize]="reservation.dock.size" [dockNumber]="reservation.dock.dockNummer" shipImg="{{reservation.spaceShip?.imageUrl}}"/>
+      <app-reservation-card reservationNumber="{{reservation.id}}" [startTime]="reservation.startTime" [endTime]="reservation.endTime" [shipId]="reservation.spaceShip.id" [dockLevel]="reservation.dock.level" [dockSize]="reservation.dock.size" [dockNumber]="reservation.dock.dockNummer" shipImg="{{reservation.spaceShip.imageUrl}}"/>
     }
   }
   <h2>{{ 'user-page.myShip' | translate }}</h2>
