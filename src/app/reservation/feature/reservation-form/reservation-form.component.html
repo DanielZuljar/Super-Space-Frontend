@@ -1,70 +1,84 @@
-<div class="reservation-form">
-  <h2>Create New Reservation</h2>
-
-  <form (ngSubmit)="onSubmit()">
-    <!-- Ship Selection (working version) -->
-    <div class="form-group">
-      <label for="ship">Select Spaceship:</label>
-      <select id="ship" [(ngModel)]="selectedShip" name="ship" required>
-        <option [ngValue]="null" disabled>Select your spaceship</option>
-        <option *ngFor="let ship of ships" [ngValue]="ship">
-          {{ ship.type }} ({{ ship.size }})
-        </option>
-      </select>
+<div class="reservation-container">
+  <div class="reservation-form">
+    <div class="reservation-header">
+      <h2>Create New Reservation</h2>
     </div>
 
-    <!-- Date/Time Selection -->
-    <div class="form-group">
-      <label for="startTime">Start Time:</label>
-      <input
-        type="datetime-local"
-        id="startTime"
-        [(ngModel)]="startTime"
-        name="startTime"
-        [min]="minStartTime"
-        [max]="maxStartTime"
-        (change)="onDateChange()"
-        required
-      />
-    </div>
+    <div class="reservation-content">
+      <form (ngSubmit)="onSubmit()">
+        <!-- Ship Selection -->
+        <div class="reservation-group">
+          <label for="ship">Select Spaceship:</label>
+          <select id="ship" [(ngModel)]="selectedShip" name="ship" required>
+            <option [ngValue]="null" disabled>Select your spaceship</option>
+            <option *ngFor="let ship of ships" [ngValue]="ship">
+              {{ ship.type }} ({{ ship.size }})
+            </option>
+          </select>
+        </div>
 
-    <div class="form-group">
-      <label for="endTime">End Time:</label>
-      <input
-        type="datetime-local"
-        id="endTime"
-        [(ngModel)]="endTime"
-        name="endTime"
-        [min]="minEndTime"
-        [max]="maxEndTime"
-        (change)="onDateChange()"
-        required
-      />
-    </div>
+        <!-- Date/Time Selection -->
+        <div class="reservation-columns">
+          <div class="reservation-column">
+            <div class="reservation-group">
+              <label for="startTime">Start Time:</label>
+              <input
+                type="datetime-local"
+                id="startTime"
+                [(ngModel)]="startTime"
+                name="startTime"
+                [min]="minStartTime"
+                [max]="maxStartTime"
+                (change)="onDateChange()"
+                required
+              />
+            </div>
+          </div>
 
-    <!-- Dock Selection (updated to use dockNummer) -->
-    <div class="form-group">
-      <label for="dock">Select Dock:</label>
-      <select
-        id="dock"
-        [(ngModel)]="selectedDock"
-        name="dock"
-        [disabled]="!startTime || !endTime"
-        required
-      >
-        <option [ngValue]="null" disabled>Select a dock</option>
-        <option *ngFor="let dock of availableDocks" [ngValue]="dock">
-          Dock {{ dock.dockNummer }} (Level {{ dock.level }})
-        </option>
-      </select>
-    </div>
+          <div class="reservation-separator"></div>
 
-    <button type="submit" [disabled]="isLoading">
-      {{ isLoading ? "Processing..." : "Create Reservation" }}
-    </button>
+          <div class="reservation-column">
+            <div class="reservation-group">
+              <label for="endTime">End Time:</label>
+              <input
+                type="datetime-local"
+                id="endTime"
+                [(ngModel)]="endTime"
+                name="endTime"
+                [min]="minEndTime"
+                [max]="maxEndTime"
+                (change)="onDateChange()"
+                required
+              />
+            </div>
+          </div>
+        </div>
 
-    <div *ngIf="errorMessage" class="error-message">
-      {{ errorMessage }}
+        <!-- Dock Selection -->
+        <div class="reservation-group">
+          <label for="dock">Select Dock:</label>
+          <select
+            id="dock"
+            [(ngModel)]="selectedDock"
+            name="dock"
+            [disabled]="!startTime || !endTime"
+            required
+          >
+            <option [ngValue]="null" disabled>Select a dock</option>
+            <option *ngFor="let dock of availableDocks" [ngValue]="dock">
+              Dock {{ dock.dockNummer }} (Level {{ dock.level }})
+            </option>
+          </select>
+        </div>
+
+        <button type="submit" class="reservation-btn" [disabled]="isLoading">
+          {{ isLoading ? "Processing..." : "Create Reservation" }}
+        </button>
+
+        <div *If="errorMessage" class="reservation-error">
+          {{ errorMessage }}
+        </div>
+      </form>
     </div>
-  </form>
+  </div>
 </div>

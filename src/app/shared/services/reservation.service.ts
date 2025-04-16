@@ -11,12 +11,12 @@ export class ReservationService {
   private httpClient = inject(HttpClient);
   private readonly apiUrl = environment.API_URL + '/reservation'; // Ensure this matches your backend path
 
-  createReservation(reservationData: any): Observable<any> {
+  createReservation(reservationData: ReservationDTO): Observable<any> {
+    console.log('Sending payload:', JSON.stringify(reservationData));
     return this.httpClient.post(`${this.apiUrl}/post`, reservationData, {
       headers: new HttpHeaders({
         'Content-Type': 'application/json',
       }),
-      responseType: 'text', // If your backend returns plain text
     });
   }
 }

@@ -84,7 +84,7 @@ export class ReservationFormComponent implements OnInit {
   }
 
   private loadAvailableDocks(): void {
-    const formattedTime = this.formatForBackend(this.startTime);
+    const formattedTime = this.formatForDockAvailability(this.startTime);
     this.dockService.getAvailableDocks(formattedTime).subscribe({
       next: (docks) => {
         this.availableDocks = docks;
@@ -107,12 +107,18 @@ export class ReservationFormComponent implements OnInit {
     return date.toISOString().slice(0, 16);
   }
 
-  private formatForBackend(dateString: string): string {
+  private formatForDockAvailability(dateString: string): string {
     const date = new Date(dateString);
     return date
       .toISOString()
       .replace('T', '_')
       .replace(/\.\d{3}Z$/, '');
+  }
+
+  private formatForBackend(dateString: string): string {
+    const date = new Date(dateString);
+    // Ensure full ISO format with seconds
+    return date.toISOString();
   }
 
   onSubmit(): void {
