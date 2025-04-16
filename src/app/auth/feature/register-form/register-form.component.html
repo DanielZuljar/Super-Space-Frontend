@@ -36,24 +36,39 @@
             </div>
           </div>
         </div>
-          <div class="form-group">
-            <label for="faction">{{'register.faction' | translate}}</label>
-            <select id="faction" formControlName="faction" required>
-              <option value="" disabled selected>Select faction</option>
-              <option value="Super Earth">Super Earth</option>
-              <option value="The Cyborgs">The Cyborgs</option>
-              <option value="The Terminids">The Terminids</option>
-              <option value="The Illuminate">The Illuminate</option>
-            </select>
-            <div *ngIf="registerForm.get('faction')?.invalid && registerForm.get('faction')?.touched">
-              <small *ngIf="registerForm.get('faction')?.errors?.['required']">{{'register.faction-error' | translate}}</small>
-            </div>
+        <div class="form-group">
+          <label for="faction">{{'register.faction' | translate}}</label>
+          <select id="faction" formControlName="faction" required>
+            <option value="" disabled selected>Select faction</option>
+            <option value="Super Earth">Super Earth</option>
+            <option value="The Cyborgs">The Cyborgs</option>
+            <option value="The Terminids">The Terminids</option>
+            <option value="The Illuminate">The Illuminate</option>
+          </select>
+          <div *ngIf="registerForm.get('faction')?.invalid && registerForm.get('faction')?.touched">
+            <small *ngIf="registerForm.get('faction')?.errors?.['required']">{{'register.faction-error' | translate}}</small>
           </div>
+        </div>
 
 
         <div class="vertical-separator"></div>
 
         <div class="form-column ship-info" formGroupName="spaceShipDetails">
+          <!-- New Ship Name Field -->
+          <div class="form-group">
+            <label for="shipName">{{'register.ship-name' | translate}}</label>
+            <input
+              type="text"
+              id="shipName"
+              formControlName="name"
+              placeholder="ship name"
+              required
+            />
+            <div *ngIf="registerForm.get('spaceShipDetails.name')?.invalid && registerForm.get('spaceShipDetails.name')?.touched">
+              <small *ngIf="registerForm.get('spaceShipDetails.name')?.errors?.['required']">{{'register.ship-name-error' | translate}}</small>
+            </div>
+          </div>
+
           <div class="form-group">
             <label>{{'register.size' | translate}}</label>
             <div class="radio-group">

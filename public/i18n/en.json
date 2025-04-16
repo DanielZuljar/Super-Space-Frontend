@@ -52,6 +52,8 @@
     "image": "Image (URL)",
     "image-error": "Image URL is required.",
     "cargo": "Carrying dangerous cargo",
-    "button": "Register"
+    "button": "Register",
+    "ship-name": "Name",
+    "ship-name-error": "Ship name is required."
   }
 }

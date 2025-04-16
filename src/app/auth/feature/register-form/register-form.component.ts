@@ -35,6 +35,7 @@ export class RegisterFormComponent implements OnInit {
 
       faction: new FormControl('', [Validators.required]),
       spaceShipDetails: this.formBuilder.group({
+        name: ['', Validators.required], // Added ship name field
         size: ['S'], // default value
         type: ['', Validators.required],
         imageUrl: ['', Validators.required],
