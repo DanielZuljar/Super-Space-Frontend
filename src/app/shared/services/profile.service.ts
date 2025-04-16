@@ -36,7 +36,7 @@ export class ProfileService {
           if (currentProfile) {
             this.profile.set({
               ...currentProfile,
-              ships: [...currentProfile.ships, newSpaceship],
+              spaceShips: [...currentProfile.spaceShips, newSpaceship],
             });
           }
         })

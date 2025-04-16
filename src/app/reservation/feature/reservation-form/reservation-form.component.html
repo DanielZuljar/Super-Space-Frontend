@@ -9,7 +9,7 @@
         <label for="ship-id">Ship</label>
         <select id="ship-id" required>
           <option value="" disabled selected>Select your ship</option>
-          @for (ship of profile?.ships; track ship.spaceshipId){
+          @for (ship of profile?.spaceShips; track ship.spaceshipId){
           <option [value]="ship.spaceshipId">
             {{ ship.type }}
           </option>
