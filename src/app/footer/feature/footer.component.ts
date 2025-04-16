@@ -4,7 +4,6 @@ import {SwitchLanguageComponent} from '../../switch-language/switch-language.com
 @Component({
   selector: 'app-footer',
   imports: [
-    SwitchLanguageComponent
   ],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss'
