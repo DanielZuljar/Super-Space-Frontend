@@ -1,8 +1,8 @@
 <section id="homepage">
   <section id="welcome-screen">
     <section id="welcome-text">
-      <h1>Park among<br>the stars.</h1>
-      <h2>Because democracy knows no bounds.</h2>
+      <h1>{{ 'homepage.park-among' | translate }}<br>{{ 'homepage.the-stars' | translate }}</h1>
+      <h2>{{ 'homepage.democracy' | translate }}</h2>
       <div class="button-group">
         @if (!isLoggedIn()) {
           <a [routerLink]="['/register']">{{'header.register' | translate}}</a>

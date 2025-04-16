@@ -6,15 +6,15 @@
   <a [routerLink]="['/dock-management']">{{'admin.dockmanagement' | translate}}</a>
 
     <button (click)="loadAllReservations()" *ngIf="isAdmin()">
-      Load All Upcoming Reservations
+      {{ 'admin.loadupcoming' | translate }}
     </button>
 
     <div *ngIf="reservations() as resList">
-      <h3>Reservations:</h3>
+      <h3>{{ 'admin.reservations' | translate }}</h3>
       <ul>
         <li *ngFor="let res of resList">
-          {{ res.spaceShip.name }} reserved at {{ res.dock.dockNummer }} from
-          {{ res.startTime }} to {{ res.endTime }}
+          {{ res.spaceShip.name }} {{ 'admin.reservedAt' | translate }} {{ res.dock.dockNummer }} {{ 'admin.van' | translate }}
+          {{ res.startTime }} {{ 'admin.until' | translate }} {{ res.endTime }}
         </li>
       </ul>
     </div>

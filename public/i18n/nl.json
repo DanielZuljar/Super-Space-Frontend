@@ -7,6 +7,24 @@
     "adminpanel": "Admin paneel"
   },
 
+  "create-ship": {
+    "title": "Creeër nieuw schip",
+    "size": "Ship grootte",
+    "small": "Klein (S)",
+    "medium": "Medium (M)",
+    "large": "Groot (L)",
+    "type": "Schip type",
+    "selecteer": "Selecteer schip type",
+    "link": "Link naar foto",
+    "cargo": "Vervoert gevaarlijke lading",
+    "create": "Creeër Schip"
+  },
+
+  "footer": {
+    "text": "Welkom Hell Diver, wil je een beveiligde steiger voor je ruimteschip? Hier kun je er een boeken! Veel plezier en blijf veilig."
+  },
+
+
   "switch-language": {
     "switchToNL": "Nederlands",
     "switchToEN": "Engels"
@@ -20,13 +38,21 @@
   },
 
   "homepage": {
-    "reserve": "Reserveer een dock"
+    "reserve": "Reserveer een dock",
+    "park-among": "Parkeer tussen",
+    "the-stars": "de sterren.",
+    "democracy": "Want democratie kent geen grenzen."
   },
 
   "admin": {
     "welcome": "Welkom op het admin paneel.",
     "dockmanagement": "Dockbeheer",
-    "error": "Toegang afgewezen, je bent geen administrator."
+    "error": "Toegang afgewezen, je bent geen administrator.",
+    "loadupcoming": "Laad alle opkomende reserveringen",
+    "reservations": "Reserveringen:",
+    "reservedAt": "gereserveerd bij",
+    "van": "from",
+    "until": "tot"
   },
 
   "login":{
