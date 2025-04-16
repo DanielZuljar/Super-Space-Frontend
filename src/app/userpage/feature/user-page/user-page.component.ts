@@ -1,9 +1,9 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import {TranslatePipe} from '@ngx-translate/core';
-import {ShipCardComponent} from "../UserPage/ship-card/ship-card.component";
+import {ShipCardComponent} from "./ship-card/ship-card.component";
 import { ProfileService } from '../../../shared/services/profile.service';
 import { Profile } from '../../../shared/models/profile-model';
-import {ReservationCardComponent} from '../UserPage/reservation-card/reservation-card.component';
+import {ReservationCardComponent} from './reservation-card/reservation-card.component';
 import {ReservationService} from '../../../shared/services/reservation.service';
 import {reservation} from '../../../shared/models/reservation-model';
 
