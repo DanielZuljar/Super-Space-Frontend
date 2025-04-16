@@ -1,12 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { ProfileService} from '../../../shared/services/profile.service';
-import { Component, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { ProfileService } from '../../../shared/services/profile.service';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-create-ship',
@@ -16,12 +11,14 @@ import {
   styleUrls: ['./create-ship.component.scss'],
 })
 export class CreateShipComponent implements OnInit {
+  @Output() shipAdded = new EventEmitter<any>();
   createShipForm: FormGroup;
   isLoading = false;
   errorMessage: string | null = null;
 
   constructor(private profileService: ProfileService, private fb: FormBuilder) {
     this.createShipForm = this.fb.group({
+      name: ['', Validators.required],
       size: ['S', Validators.required],
       type: ['', Validators.required],
       imageLink: ['', [Validators.required, Validators.pattern('https?://.+')]],
@@ -33,7 +30,6 @@ export class CreateShipComponent implements OnInit {
     console.log(this.profileService.getProfile());
     this.createShipForm.get('type')?.valueChanges.subscribe((selectedType) => {
       const dangerousCargoControl = this.createShipForm.get('dangerousCargo');
-
       if (selectedType === 'trade') {
         dangerousCargoControl?.enable();
         dangerousCargoControl?.setValue(false);
@@ -52,25 +48,27 @@ export class CreateShipComponent implements OnInit {
       const formValue = this.createShipForm.getRawValue();
 
       const spaceShipDTO = {
-        size: formValue.size,
         name: formValue.name,
+        size: formValue.size,
         type: formValue.type,
         imageUrl: formValue.imageLink,
         dangerousCargo: formValue.dangerousCargo,
       };
 
-      // this.profileService.createSpaceship(spaceShipDTO).subscribe({
-      //   next: (newSpaceship) => {
-      //     console.log('Ship added successfully:', newSpaceship);
-      //     this.isLoading = false;
-      //     this.createShipForm.reset({ size: 'S', dangerousCargo: false });
-      //   },
-      //   error: (err) => {
-      //     console.error('Error adding ship:', err);
-      //     this.errorMessage = 'Failed to add ship.';
-      //     this.isLoading = false;
-      //   },
-  //     });
+
+      this.profileService.createSpaceship(spaceShipDTO).subscribe({
+        next: (newSpaceship) => {
+          console.log('Ship added successfully:', newSpaceship);
+          this.isLoading = false;
+          this.createShipForm.reset({ size: 'S', dangerousCargo: false });
+          this.shipAdded.emit(newSpaceship);
+        },
+        error: (err) => {
+          console.error('Error adding ship:', err);
+          this.errorMessage = 'Failed to add ship.';
+          this.isLoading = false;
+        },
+      });
     }
   }
 }

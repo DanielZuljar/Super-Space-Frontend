@@ -13,4 +13,6 @@ export class ShipCardComponent {
   @Input() ShipImg? : string;
   @Input() ShipId? : number;
 
+
+
 }
