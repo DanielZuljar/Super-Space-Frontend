@@ -11,7 +11,6 @@ import {DockManagementComponent} from '../dock-management/dock-management.compon
   templateUrl: './admin-panel.component.html',
   imports: [
     NgIf,
-    TranslatePipe,
     RouterLink
   ],
   styleUrls: ['./admin-panel.component.scss']
