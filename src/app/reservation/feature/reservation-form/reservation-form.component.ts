@@ -26,7 +26,7 @@ export class ReservationFormComponent implements OnInit {
       next: (profile) => {
         this.profile = profile;
         console.log('Profile loaded:', profile);
-        console.log(profile);
+        console.log(profile.spaceShips);
       },
     });
 
