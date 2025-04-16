@@ -5,6 +5,7 @@ import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { SpaceShipDTO } from '../models/dto/spaceship-dto-model';
 import { spaceship } from '../models/spaceship-model';
+import {LoginService} from './login.service';
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +13,7 @@ import { spaceship } from '../models/spaceship-model';
 export class ProfileService {
   private httpClient = inject(HttpClient);
   private profile = signal<Profile | null>(null);
+  private loginService = inject(LoginService);
 
   public getProfile(): Signal<Profile | null> {
     return this.profile.asReadonly();
@@ -22,6 +24,7 @@ export class ProfileService {
       tap((profile) => {
         if (profile) {
           this.profile.set(profile);
+          this.loginService.setIsAdmin(profile.profileRole === 'ADMIN');
         }
       })
     );

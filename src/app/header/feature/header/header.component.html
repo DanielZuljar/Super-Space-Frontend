@@ -8,6 +8,8 @@
     <li>
       <a [routerLink]="['/user']">{{ "header.account" | translate }}</a>
       <a [routerLink]="['/']" (click)="onLogout()">{{ "header.logout" | translate }}</a>
+<!--      [routerLink]="['/admin']" (click)="onLogout()">{{ "header.logout" | translate }}</a>-->
+      <a *ngIf="isAdmin()" [routerLink]="['/admin']">Admin Panel</a>
     </li>
   } @else {
     <li>
