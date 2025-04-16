@@ -1,10 +1,19 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { spaceship } from '../../../shared/models/spaceship-model';
+import { ReservationService } from '../../../shared/services/reservation.service';
 import { ProfileService } from '../../../shared/services/profile.service';
+import { DockService } from '../../../shared/services/dock.service';
+import { spaceship } from '../../../shared/models/spaceship-model'; // Use the actual interface
+import { dock } from '../../../shared/models/dock-model';
 import { Profile } from '../../../shared/models/profile-model';
-import { BehaviorSubject, Observable, map } from 'rxjs';
+
+interface ReservationDTO {
+  startTime: string;
+  endTime: string;
+  dock: dock;
+  spaceship: spaceship;
+}
 
 @Component({
   selector: 'app-reservation-form',
@@ -14,77 +23,172 @@ import { BehaviorSubject, Observable, map } from 'rxjs';
   styleUrls: ['./reservation-form.component.scss'],
 })
 export class ReservationFormComponent implements OnInit {
+  private reservationService = inject(ReservationService);
   private profileService = inject(ProfileService);
-  private destroyRef = inject(DestroyRef);
+  private dockService = inject(DockService);
 
-  protected profile: Profile | null = this.profileService.getProfile()();
+  ships: spaceship[] = []; // Use the actual interface
+  docks: dock[] = [];
+  availableDocks: dock[] = [];
+  selectedShip: spaceship | null = null; // Use the actual interface
+  selectedDock: dock | null = null;
+  startTime: string = '';
+  endTime: string = '';
+  isLoading: boolean = false;
+  errorMessage: string = '';
 
-  ngOnInit() {
-    this.setTimeLimits();
+  // Date/time constraints
+  minStartTime: string;
+  maxStartTime: string;
+  minEndTime: string;
+  maxEndTime: string;
 
-    const subscription = this.profileService.loadProfile().subscribe({
-      next: (profile) => {
-        this.profile = profile;
-        console.log('Profile loaded:', profile);
-        console.log(profile.spaceShips);
-      },
-    });
-
-    this.destroyRef.onDestroy(() => subscription.unsubscribe());
-  }
-
-  minStartTime: string = '';
-  minEndTime: string = '';
-  maxStartTime: string = '';
-  maxEndTime: string = '';
-
-  setTimeLimits() {
+  constructor() {
     const now = new Date();
-    const maxTime = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+    this.minStartTime = this.formatDateTimeLocal(now);
 
-    this.minStartTime = this.formatDate(now);
-    this.maxStartTime = this.formatDate(maxTime);
+    const maxDate = new Date();
+    maxDate.setFullYear(now.getFullYear() + 1);
+    this.maxStartTime = this.formatDateTimeLocal(maxDate);
+
     this.minEndTime = this.minStartTime;
     this.maxEndTime = this.maxStartTime;
   }
 
-  formatDate(date: Date): string {
+  ngOnInit(): void {
+    this.loadShips();
+  }
+
+  private loadShips(): void {
+    const profile = this.profileService.getProfile()();
+    if (profile?.spaceShips) {
+      this.ships = profile.spaceShips;
+      return;
+    }
+
+    this.profileService.loadProfile().subscribe({
+      next: (profile) => {
+        this.ships = profile.spaceShips || [];
+      },
+      error: (err) => {
+        this.errorMessage = 'Failed to load ships';
+        console.error(err);
+      },
+    });
+  }
+
+  onDateChange(): void {
+    if (this.startTime && this.endTime) {
+      this.loadAvailableDocks();
+    }
+  }
+
+  private loadAvailableDocks(): void {
+    const formattedTime = this.formatForBackend(this.startTime);
+    this.dockService.getAvailableDocks(formattedTime).subscribe({
+      next: (docks) => {
+        this.availableDocks = docks;
+        // Reset selected dock if it's no longer available
+        if (
+          this.selectedDock &&
+          !this.availableDocks.some((d) => d.id === this.selectedDock?.id)
+        ) {
+          this.selectedDock = null;
+        }
+      },
+      error: (err) => {
+        this.errorMessage = 'Failed to load available docks';
+        console.error(err);
+      },
+    });
+  }
+
+  private formatDateTimeLocal(date: Date): string {
     return date.toISOString().slice(0, 16);
   }
 
-  validateTimes() {
-    const startInput = document.getElementById(
-      'start-time'
-    ) as HTMLInputElement;
-    const endInput = document.getElementById('end-time') as HTMLInputElement;
+  private formatForBackend(dateString: string): string {
+    const date = new Date(dateString);
+    return date
+      .toISOString()
+      .replace('T', '_')
+      .replace(/\.\d{3}Z$/, '');
+  }
 
-    if (startInput.value && endInput.value) {
-      const startTime = new Date(startInput.value);
-      const endTime = new Date(endInput.value);
+  onSubmit(): void {
+    if (!this.validateForm()) return;
 
-      if (endTime <= startTime) {
-        endInput.setCustomValidity('End time must be after start time');
-      } else {
-        endInput.setCustomValidity('');
-      }
+    this.isLoading = true;
+    this.errorMessage = '';
 
-      const now = new Date();
-      const maxTime = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+    if (!this.selectedShip || !this.selectedDock) {
+      this.errorMessage = 'Please select both a ship and a dock';
+      this.isLoading = false;
+      return;
+    }
 
-      if (startTime < now || startTime > maxTime) {
-        startInput.setCustomValidity(
-          'Reservation must be within the next 24 hours'
-        );
-      } else {
-        startInput.setCustomValidity('');
-      }
+    const reservationData: ReservationDTO = {
+      startTime: this.formatForBackend(this.startTime),
+      endTime: this.formatForBackend(this.endTime),
+      dock: this.selectedDock,
+      spaceship: this.selectedShip,
+    };
 
-      if (endTime < now || endTime > maxTime) {
-        endInput.setCustomValidity(
-          'Reservation must be within the next 24 hours'
-        );
-      } else {
-        endInput.setCustomValidity('');
+    this.reservationService.createReservation(reservationData).subscribe({
+      next: (response) => {
+        console.log('Reservation created:', response);
+        this.resetForm();
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Reservation error:', err);
+        this.errorMessage =
+          err.error?.message || 'Failed to create reservation';
+        this.isLoading = false;
+      },
+    });
+  }
+
+  private validateForm(): boolean {
+    if (!this.selectedShip) {
+      this.errorMessage = 'Please select a ship';
+      return false;
+    }
+
+    if (!this.selectedDock) {
+      this.errorMessage = 'Please select a dock';
+      return false;
+    }
+
+    if (!this.startTime || !this.endTime) {
+      this.errorMessage = 'Please select both start and end times';
+      return false;
+    }
+
+    const start = new Date(this.startTime);
+    const end = new Date(this.endTime);
+
+    if (start >= end) {
+      this.errorMessage = 'End time must be after start time';
+      return false;
+    }
+
+    return true;
+  }
+
+  private resetForm(): void {
+    this.selectedShip = null;
+    this.selectedDock = null;
+    this.startTime = '';
+    this.endTime = '';
+    this.availableDocks = [];
+  }
+
+  onStartTimeChange(): void {
+    if (this.startTime) {
+      this.minEndTime = this.startTime;
+      if (this.endTime && new Date(this.endTime) < new Date(this.startTime)) {
+        this.endTime = '';
       }
     }
   }

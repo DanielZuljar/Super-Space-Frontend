@@ -1,10 +1,10 @@
-import {reservation} from './reservation-model';
-import {maintenance} from './maintenance-model';
+import { reservation } from './reservation-model';
+import { maintenance } from './maintenance-model';
 
-export interface dock{
+export interface dock {
   id: number;
+  dockNummer: number; // Match backend naming
   level: number;
-  dock_number: number;
   size: string;
   reservations: reservation[];
   maintenances: maintenance[];
