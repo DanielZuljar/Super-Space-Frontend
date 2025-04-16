@@ -5,20 +5,27 @@
 
   <a [routerLink]="['/dock-management']">{{'admin.dockmanagement' | translate}}</a>
 
-    <button (click)="loadAllReservations()" *ngIf="isAdmin()">
-      Load All Upcoming Reservations
-    </button>
+  <button *ngIf="isAdmin()" (click)="loadAllReservations()">
+    Load All Upcoming Reservations
+  </button>
 
-    <div *ngIf="reservations() as resList">
-      <h3>Reservations:</h3>
-      <ul>
-        <li *ngFor="let res of resList">
-          {{ res.spaceShip.name }} reserved at {{ res.dock.dockNummer }} from
-          {{ res.startTime }} to {{ res.endTime }}
-        </li>
-      </ul>
-    </div>
-  </div>
+
+  <div *ngIf="reservations() as resList">
+    <section *ngFor="let res of resList" id="ship-card">
+      <img [src]="res.spaceShip.imageUrl" width="220" height="219" />
+      <section id="ship-image-card">
+        <p id="ship-title">Reservatienummer #{{ res.id }}</p>
+        <a id="reservation-cancel-button" (click)="cancelReservation(res.id)">Delete reservation</a>
+        <p class="ship-info">Starttijd: {{ res.startTime }}</p>
+        <p class="ship-info">Endtime: {{ res.endTime }}</p>
+        <p class="ship-info">Geregistreerd schipnummer: {{ res.spaceShip.id }}</p>
+        <p class="ship-info">Dock nummer: {{ res.dock.id }}</p>
+        <p class="ship-info">Dock niveau: {{ res.dock.level }}</p>
+        <p class="ship-info">Dock grootte: {{ res.dock.size }}</p>
+      </section>
+    </section>
+
+</div>
 </div>
 
 <ng-template #noAccess>

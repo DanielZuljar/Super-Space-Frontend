@@ -1,76 +1,56 @@
 <div class="create-ship-container">
-  <form
-    [formGroup]="createShipForm"
-    class="create-ship-form"
-    (ngSubmit)="onSubmit()"
-  >
-    <div class="form-header">
-      <h2>Create New Ship</h2>
-    </div>
-
-    <div class="form-content">
+  <h2>Add New Ship</h2>
+  <form [formGroup]="createShipForm" (ngSubmit)="onSubmit()">
+    <div class="form-column ship-info">
       <div class="form-group">
         <label>Ship Size</label>
         <div class="radio-group">
           <label class="radio-option">
             <input type="radio" formControlName="size" value="S" checked />
-            <span>Small (S)</span>
+            <span>S</span>
           </label>
           <label class="radio-option">
             <input type="radio" formControlName="size" value="M" />
-            <span>Medium (M)</span>
+            <span>M</span>
           </label>
           <label class="radio-option">
             <input type="radio" formControlName="size" value="L" />
-            <span>Large (L)</span>
+            <span>L</span>
           </label>
         </div>
       </div>
 
       <div class="form-group">
         <label for="ship-type">Ship Type</label>
-        <select id="ship-type" formControlName="type" required>
+        <select formControlName="type" id="ship-type" required>
           <option value="" disabled selected>Select ship type</option>
           <option value="civilian">Civilian</option>
           <option value="cargo">Cargo</option>
           <option value="trade">Trade</option>
           <option value="military">Military</option>
         </select>
+        <div *ngIf="createShipForm.get('type')?.invalid && createShipForm.get('type')?.touched">
+          Ship type is required.
+        </div>
       </div>
 
       <div class="form-group">
-        <label for="image-link">Image Link</label>
-        <input
-          type="text"
-          id="image-link"
-          formControlName="imageLink"
-          placeholder="https://example.com/ship.jpg"
-          required
-        />
-        <small
-          *ngIf="createShipForm.get('imageLink')?.errors?.['pattern']"
-          class="error-message"
-        >
-          enter a valid URL starting with http:// or https://
-        </small>
+        <label for="image">Image</label>
+        <input type="text" formControlName="imageLink" id="image" placeholder="image url" required />
+        <div *ngIf="createShipForm.get('imageLink')?.invalid && createShipForm.get('imageLink')?.touched">
+          Valid image URL is required.
+        </div>
       </div>
 
       <div class="form-group checkbox-group">
-        <input
-          type="checkbox"
-          id="dangerous-cargo"
-          formControlName="dangerousCargo"
-        />
+        <input type="checkbox" formControlName="dangerousCargo" id="dangerous-cargo" />
         <label for="dangerous-cargo">Carrying dangerous cargo</label>
       </div>
-
-      <button
-        type="submit"
-        class="submit-btn"
-        [disabled]="!createShipForm.valid"
-      >
-        Create Ship
-      </button>
     </div>
+
+    <button type="submit" [disabled]="isLoading || createShipForm.invalid">Add Ship</button>
+
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+    <div *ngIf="isLoading">Loading...</div>
   </form>
 </div>

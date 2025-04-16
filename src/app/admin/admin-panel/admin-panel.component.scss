@@ -1,0 +1,57 @@
+* {
+  color: white;
+}
+
+.admin-panel {
+  padding: 2rem;
+}
+
+#reservation-cancel-button {
+  background-color: #ffe711;
+  color: #1a1a1a;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px 20px;
+  margin-left: auto;
+  margin-right: 2rem;
+  display: inline-block;
+  border: none;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #f5d800;
+  }
+}
+
+#ship-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  border: 2px solid #ffe711;
+  background-color: #ffe711;
+  width: 100%;
+  max-width: 1200px;
+  height: 30vh;
+  box-shadow: 0 0 10px rgba(255, 231, 17, 0.5);
+}
+
+#ship-image-card {
+  background-color: #1a1a1a;
+  padding: 1rem;
+  width: 100%;
+  height: 100%;
+}
+
+#ship-title {
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.ship-info {
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+}

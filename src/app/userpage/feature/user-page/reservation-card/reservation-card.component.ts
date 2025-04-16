@@ -18,6 +18,8 @@ export class ReservationCardComponent {
   @Input() dockLevel? : number;
   @Input() dockSize? : string;
 
+  @Input() reservation!: reservation;
+
   private reservationService = inject(ReservationService)
 
   protected cancelReservation(reservationNumber: string | undefined){

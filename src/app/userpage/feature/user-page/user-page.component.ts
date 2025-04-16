@@ -11,8 +11,8 @@ import {reservation} from '../../../shared/models/reservation-model';
   selector: 'app-user-page',
   imports: [
     TranslatePipe,
-    ShipCardComponent,
-    ReservationCardComponent
+    ReservationCardComponent,
+    ShipCardComponent
   ],
   templateUrl: './user-page.component.html',
   styleUrl: './user-page.component.scss'
