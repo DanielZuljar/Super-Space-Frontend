@@ -3,7 +3,8 @@
     "login": "Login",
     "register": "Register",
     "account": "Profile",
-    "logout": "Logout"
+    "logout": "Logout",
+    "adminpanel": "Admin panel"
   },
 
   "switch-language":{
@@ -20,5 +21,37 @@
 
   "homepage": {
     "reserve": "Book a dock"
+  },
+
+  "admin": {
+    "welcome": "Welcome to the admin panel.",
+    "dockmanagement": "Dock Management",
+    "error": "Access denied, you are not an admin."
+  },
+
+  "login":{
+    "header": "Login",
+    "username": "Username",
+    "password": "Password",
+    "button": "Login"
+  },
+
+  "register": {
+    "header": "Register",
+    "username": "Username",
+    "username-error": "Username is required.",
+    "password": "Password",
+    "password-error1": "Password is required.",
+    "password-error2": "Password must contain at least 8 characters.",
+    "faction": "Faction",
+    "faction-error": "Faction is required.",
+    "size": "Ship size",
+    "type": "Ship type",
+    "type-select": "Select ship type",
+    "type-error": "Ship type is required.",
+    "image": "Image (URL)",
+    "image-error": "Image URL is required.",
+    "cargo": "Carrying dangerous cargo",
+    "button": "Register"
   }
 }

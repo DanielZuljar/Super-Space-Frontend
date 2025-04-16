@@ -1,12 +1,10 @@
-
 <div *ngIf="loginService.getIsAdmin()(); else noAccess">
-  <h1>Welcome to the Admin Panel</h1>
+  <h1>{{'admin.welcome' | translate}}</h1>
 
-  <a [routerLink]="['/dock-management']">dock Management</a>
+  <a [routerLink]="['/dock-management']">{{'admin.dockmanagement' | translate}}</a>
 
 </div>
 
 <ng-template #noAccess>
-
-  <p>Access denied. You are not an admin.</p>
+  <p>{{'admin.error' | translate}}</p>
 </ng-template>

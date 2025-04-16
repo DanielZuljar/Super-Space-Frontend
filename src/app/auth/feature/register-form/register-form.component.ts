@@ -4,13 +4,15 @@ import { RegisterDTO } from '../../../shared/models/dto/register-dto-model';
 import { LoginService } from '../../../shared/services/login.service';
 import { NgIf } from '@angular/common';
 import {Router} from '@angular/router';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-register-form',
   templateUrl: './register-form.component.html',
   imports: [
     ReactiveFormsModule,
-    NgIf
+    NgIf,
+    TranslatePipe
   ],
   styleUrls: ['./register-form.component.scss'],
   standalone: true
@@ -41,7 +43,7 @@ export class RegisterFormComponent implements OnInit {
     });
   }
 
-  register123(): void {
+  registerUser(): void {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
       return;

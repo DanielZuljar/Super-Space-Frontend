@@ -8,10 +8,11 @@ import {
 import passwordValidator from '../register-form/passwordValidator';
 import { LoginService } from '../../../shared/services/login.service';
 import { Router } from '@angular/router';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './login-form.component.html',
   styleUrl: './login-form.component.scss',
 })
