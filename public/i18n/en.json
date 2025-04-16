@@ -19,5 +19,10 @@
 
   "homepage": {
     "reserve": "Book a dock"
+  },
+
+  "dock-map": {
+    "docklevel": "Docks level",
+    "unavailable": "Dock is not available until: "
   }
 }
