@@ -3,7 +3,8 @@
     "login": "Inloggen",
     "register": "Registreren",
     "account": "Profiel",
-    "logout": "Uitloggen"
+    "logout": "Uitloggen",
+    "adminpanel": "Admin paneel"
   },
 
   "switch-language": {
@@ -20,5 +21,37 @@
 
   "homepage": {
     "reserve": "Reserveer een dock"
+  },
+
+  "admin": {
+    "welcome": "Welkom op het admin paneel.",
+    "dockmanagement": "Dockbeheer",
+    "error": "Toegang afgewezen, je bent geen administrator."
+  },
+
+  "login":{
+    "header": "Inloggen",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "button": "Inloggen"
+  },
+
+  "register": {
+    "header": "Registreren",
+    "username": "Gebruikersnaam",
+    "username-error": "Gebruikersnaam ontbreekt.",
+    "password": "Wachtwoord",
+    "password-error1": "Wachtwoord ontbreekt.",
+    "password-error2": "Wachtwoord moet minstens 8 karakters bevatten",
+    "faction": "Factie",
+    "faction-error": "Factie ontbreekt",
+    "size": "Schip grootte",
+    "type": "Schip type",
+    "type-select": "Selecteer schip type",
+    "type-error": "Schip type ontbreekt.",
+    "image": "Afbeelding (URL)",
+    "image-error": "Afbeelding URL ontbreekt",
+    "cargo": "Vervoert gevaarlijke vracht",
+    "button": "Registreren"
   }
 }
