@@ -2,6 +2,15 @@
   color: white;
 }
 
+#reservation-cancel-button {
+  background-color: #ffe711;
+  color: #1a1a1a;
+  scale: 100%;
+  cursor: pointer;
+  padding: 20px;
+  margin-left: 80%;
+}
+
 #ship-card {
   display: flex;
   flex-direction: row;
@@ -27,4 +36,5 @@
 
 .ship-info {
   margin-left: 1rem;
+  font-size: 13px;
 }
