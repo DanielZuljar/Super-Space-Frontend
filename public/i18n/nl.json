@@ -15,7 +15,8 @@
     "nummer": "Haven nummer: ",
     "niveau": "Haven niveau: ",
     "grootte": "Haven grootte: ",
-    "type": "Type schip: "
+    "type": "Type schip: ",
+    "del": "Annuleer reservering"
   },
 
   "create-ship": {
