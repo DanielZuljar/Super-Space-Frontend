@@ -227,6 +227,10 @@ input[type="file"] {
   &:active {
     transform: scale(0.98);
   }
+
+  &:disabled {
+    background-color: darken($yellow-light, 50);
+  }
 }
 
 @media (min-width: 768px) {

@@ -1,15 +1,24 @@
 <div class="register-container">
-  <form [formGroup]="registerForm" class="register-form">
+  <form [formGroup]="registerForm" class="register-form" (ngSubmit)="register123()">
     <div class="form-header">
       <h2>Register</h2>
     </div>
 
     <div class="form-content">
       <div class="form-columns">
-        <div class="form-column user-info">
+        <div class="form-column user-info" formGroupName="loginDetails">
           <div class="form-group">
-            <label for="name">Username</label>
-            <input type="text" id="name" placeholder="name" required />
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              formControlName="username"
+              placeholder="name"
+              required
+            />
+            <div *ngIf="registerForm.get('loginDetails.username')?.invalid && registerForm.get('loginDetails.username')?.touched">
+              <small *ngIf="registerForm.get('loginDetails.username')?.errors?.['required']">Username is required.</small>
+            </div>
           </div>
 
           <div class="form-group">
@@ -17,50 +26,47 @@
             <input
               type="password"
               id="password"
-              formControlName = "password"
+              formControlName="password"
               placeholder="password"
               required
             />
-            <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
-              <small *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</small>
-              <small *ngIf="registerForm.get('password')?.errors?.['minlength']">Password must be at least 8 characters.</small>
-              <small *ngIf="registerForm.get('password')?.errors?.['hasUpperCase']">Password needs an uppercase letter.</small>
-              <small *ngIf="registerForm.get('password')?.errors?.['lowercase']">Password needs a lowercase letter.</small>
-              <small *ngIf="registerForm.get('password')?.errors?.['hasSpecialCharacter']">
-                Password should include at least one special character: ! _ . ?
-              </small>
-              <small *ngIf="registerForm.get('password')?.errors?.['hasNumberCharacter']">Password must contain a number.</small>
+            <div *ngIf="registerForm.get('loginDetails.password')?.invalid && registerForm.get('loginDetails.password')?.touched">
+              <small *ngIf="registerForm.get('loginDetails.password')?.errors?.['required']">Password is required.</small>
+              <small *ngIf="registerForm.get('loginDetails.password')?.errors?.['minlength']">Password must be at least 8 characters.</small>
             </div>
           </div>
-
+        </div>
           <div class="form-group">
             <label for="faction">Faction</label>
-            <select id="faction" required>
+            <select id="faction" formControlName="faction" required>
               <option value="" disabled selected>Select faction</option>
               <option value="Super Earth">Super Earth</option>
               <option value="The Cyborgs">The Cyborgs</option>
               <option value="The Terminids">The Terminids</option>
               <option value="The Illuminate">The Illuminate</option>
             </select>
+            <div *ngIf="registerForm.get('faction')?.invalid && registerForm.get('faction')?.touched">
+              <small *ngIf="registerForm.get('faction')?.errors?.['required']">Faction is required.</small>
+            </div>
           </div>
-        </div>
+
 
         <div class="vertical-separator"></div>
 
-        <div class="form-column ship-info">
+        <div class="form-column ship-info" formGroupName="spaceShipDetails">
           <div class="form-group">
             <label>Ship Size</label>
             <div class="radio-group">
               <label class="radio-option">
-                <input type="radio" name="ship-size" value="S" checked />
+                <input type="radio" formControlName="size" value="S" />
                 <span>S</span>
               </label>
               <label class="radio-option">
-                <input type="radio" name="ship-size" value="M" />
+                <input type="radio" formControlName="size" value="M" />
                 <span>M</span>
               </label>
               <label class="radio-option">
-                <input type="radio" name="ship-size" value="L" />
+                <input type="radio" formControlName="size" value="L" />
                 <span>L</span>
               </label>
             </div>
@@ -68,28 +74,34 @@
 
           <div class="form-group">
             <label for="ship-type">Ship Type</label>
-            <select id="ship-type" required>
+            <select id="ship-type" formControlName="type" required>
               <option value="" disabled selected>Select ship type</option>
               <option value="civilian">Civilian</option>
               <option value="cargo">Cargo</option>
               <option value="trade">Trade</option>
               <option value="military">Military</option>
             </select>
+            <div *ngIf="registerForm.get('spaceShipDetails.type')?.invalid && registerForm.get('spaceShipDetails.type')?.touched">
+              <small *ngIf="registerForm.get('spaceShipDetails.type')?.errors?.['required']">Ship type is required.</small>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="name">Image</label>
-            <input type="text" id="image" placeholder="image url" required />
+            <label for="imageUrl">Image</label>
+            <input type="text" id="imageUrl" formControlName="imageUrl" placeholder="image url" required />
+            <div *ngIf="registerForm.get('spaceShipDetails.imageUrl')?.invalid && registerForm.get('spaceShipDetails.imageUrl')?.touched">
+              <small *ngIf="registerForm.get('spaceShipDetails.imageUrl')?.errors?.['required']">Image URL is required.</small>
+            </div>
           </div>
 
           <div class="form-group checkbox-group">
-            <input type="checkbox" id="dangerous-cargo" />
-            <label for="dangerous-cargo">Carrying dangerous cargo</label>
+            <input type="checkbox" id="dangerousCargo" formControlName="dangerousCargo" />
+            <label for="dangerousCargo">Carrying dangerous cargo</label>
           </div>
         </div>
       </div>
 
-      <button type="submit" class="submit-btn">Register</button>
+      <button type="submit" class="submit-btn" [disabled]="registerForm.invalid">Register</button>
     </div>
   </form>
 </div>

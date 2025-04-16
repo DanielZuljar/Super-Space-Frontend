@@ -1,70 +1,67 @@
-import { Component } from '@angular/core';
-import {NgIf} from '@angular/common';
-import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {Component, inject, OnInit} from '@angular/core';
+import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import { RegisterDTO } from '../../../shared/models/dto/register-dto-model';
+import { LoginService } from '../../../shared/services/login.service';
+import { NgIf } from '@angular/common';
 import {Router} from '@angular/router';
-import passwordValidator from './passwordValidator';
-// import {LoginService} from '../../../../shared/services/login.service';
-
-
-class AuthService {
-}
 
 @Component({
   selector: 'app-register-form',
-  imports: [
-    NgIf,
-    ReactiveFormsModule
-  ],
   templateUrl: './register-form.component.html',
-  styleUrl: './register-form.component.scss'
+  imports: [
+    ReactiveFormsModule,
+    NgIf
+  ],
+  styleUrls: ['./register-form.component.scss'],
+  standalone: true
 })
-export class RegisterFormComponent {
+export class RegisterFormComponent implements OnInit {
+  registerForm!: FormGroup;
+  router = inject(Router)
 
+  constructor(private formBuilder: FormBuilder, private loginService: LoginService) {}
 
-  // constructor(private router: Router, private loginService: LoginService) {
-  // }
+  ngOnInit(): void {
+    this.registerForm = this.formBuilder.group({
+      loginDetails: this.formBuilder.group({
+        username: ['', Validators.required],
+        password: ['', [
+          Validators.required,
+          Validators.minLength(8)
+        ]]
+      }),
 
-
-  protected registerForm = new FormGroup({
-    "password": new FormControl("", [Validators.required, Validators.minLength(10), passwordValidator.passwordValidation]),
-    "username": new FormControl("", [Validators.required, Validators.minLength(2)]),
-
-  });
-
-  get firstName() {
-    return this.registerForm.get("username")
+      faction: new FormControl('', [Validators.required]),
+      spaceShipDetails: this.formBuilder.group({
+        size: ['S'], // default value
+        type: ['', Validators.required],
+        imageUrl: ['', Validators.required],
+        dangerousCargo: [false]
+      })
+    });
   }
 
-  onSubmit() {
-
-    console.log("Submitted!");
-    if (this.registerForm.valid) {
+  register123(): void {
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
     }
 
-    if (this.registerForm.valid) {
-      const userData = {
+    const dto: RegisterDTO = this.registerForm.value;
 
-        password: this.registerForm.value.password,
-        username: this.registerForm.value.username,
+    // feedback
+    console.log('Sending registration data:', dto);
 
-      };
-
-      //   this.loginService.register(userData).subscribe({
-      //     next: (response) => {
-      //       console.log("User registered successfully:", response);
-      //       this.router.navigate(['/user']);
-      //     },
-      //     error: (error) => {
-      //       console.error("registration error:", error);
-      //     }
-      //   });
-      //
-      //   this.registerForm.reset();
-      // }
-    }
-
+    this.loginService.register(dto).subscribe({
+      next: (res) => {
+        console.log('Registration successful:', res);
+        this.router.navigate(['/']);
+        // feedback
+      },
+      error: (err) => {
+        console.error('Registration failed:', err);
+        // Add error handling here
+      }
+    });
   }
 }
-
-
-
