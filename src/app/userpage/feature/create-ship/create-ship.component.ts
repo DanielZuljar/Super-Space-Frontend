@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ProfileService} from '../../../shared/services/profile.service';
-import { Component, OnInit } from '@angular/core';
+import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
