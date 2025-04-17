@@ -45,7 +45,8 @@
 
   "switch-language":{
     "switchToNL": "Dutch",
-    "switchToEN": "English"
+    "switchToEN": "English",
+    "switchToAU": "Aurebesh"
   },
 
   "font-size": {
