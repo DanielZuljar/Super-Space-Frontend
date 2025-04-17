@@ -5,7 +5,7 @@ import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { SpaceShipDTO } from '../models/dto/spaceship-dto-model';
 import { spaceship } from '../models/spaceship-model';
-import {LoginService} from './login.service';
+import { LoginService } from './login.service';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +14,7 @@ export class ProfileService {
   private httpClient = inject(HttpClient);
   private profile = signal<Profile | null>(null);
   private loginService = inject(LoginService);
+  private apiUrl = `${environment.API_URL}/spaceships`;
 
   public getProfile(): Signal<Profile | null> {
     return this.profile.asReadonly();
@@ -30,19 +31,22 @@ export class ProfileService {
     );
   }
 
-  public createSpaceship(spaceShipDTO: SpaceShipDTO): Observable<spaceship> {
-    return this.httpClient
-      .post<spaceship>(`${environment.API_URL}/spaceship`, spaceShipDTO)
-      .pipe(
-        tap((newSpaceship) => {
-          const currentProfile = this.profile();
-          if (currentProfile) {
-            this.profile.set({
-              ...currentProfile,
-              spaceShips: [...currentProfile.spaceShips, newSpaceship],
-            });
-          }
-        })
-      );
+  // public createSpaceship(spaceShipDTO: SpaceShipDTO): Observable<spaceship> {
+  //   return this.httpClient.post<spaceship>(this.apiUrl, spaceShipDTO).pipe(
+  //     tap((newSpaceship) => {
+  //       const currentProfile = this.profile.get();
+  //       if (currentProfile) {
+  //         this.profile.set({
+  //           ...currentProfile,
+  //           spaceShips: [...(currentProfile.spaceShips || []), newSpaceship],
+  //         });
+  //       }
+  //     })
+  //   );
+  // }
+
+  // Optional: Method to set the updated profile
+  public setProfile(updatedProfile: Profile): void {
+    this.profile.set(updatedProfile);
   }
 }

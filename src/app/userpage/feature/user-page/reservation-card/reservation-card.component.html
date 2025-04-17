@@ -1,14 +1,14 @@
 <section id="ship-card">
   <img src="{{shipImg}}" width="220" height="219">
   <section id="ship-image-card">
-    <p id="ship-title">Reservatienummer #{{reservationNumber}}</p>
-    <a id="reservation-cancel-button" (click)="cancelReservation(reservationNumber)">Delete reservation</a>
-    <p class="ship-info">Starttijd: {{startTime}}</p>
-    <p class="ship-info">Endtime: {{endTime}}</p>
-    <p class="ship-info">Geregistreerd schipnummer: {{shipId}}</p>
-    <p class="ship-info">Dock nummer: {{dockNumber}}</p>
-    <p class="ship-info">Dock niveau: {{dockLevel}}</p>
-    <p class="ship-info">Dock grootte: {{dockSize}}</p>
+    <p id="ship-title">{{'reservation-card.reservatienummer' | translate}}{{reservationNumber}}</p>
+    <a id="reservation-cancel-button" (click)="cancelReservation(reservationNumber)">{{'reservation-card.del' | translate}}</a>
+    <p class="ship-info">{{'reservation-card.start' | translate}}: {{startTime}}</p>
+    <p class="ship-info">{{'reservation-card.end' | translate}}: {{endTime}}</p>
+    <p class="ship-info">{{'reservation-card.registered' | translate}} {{shipId}}</p>
+    <p class="ship-info">{{'reservation-card.nummer' | translate}} {{dockNumber}}</p>
+    <p class="ship-info">{{'reservation-card.niveau' | translate}}{{dockLevel}}</p>
+    <p class="ship-info">{{'reservation-card.grootte' | translate}}{{dockSize}}</p>
 
   </section>
 

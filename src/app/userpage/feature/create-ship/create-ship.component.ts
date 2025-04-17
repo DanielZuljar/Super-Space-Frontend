@@ -7,11 +7,12 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-create-ship',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, TranslatePipe],
   templateUrl: './create-ship.component.html',
   styleUrls: ['./create-ship.component.scss'],
 })
@@ -25,7 +26,7 @@ export class CreateShipComponent implements OnInit {
       size: ['S', Validators.required],
       type: ['', Validators.required],
       imageLink: ['', [Validators.required, Validators.pattern('https?://.+')]],
-      dangerousCargo: [{ value: false, disabled: true }],
+      dangerousCargo: [false],
     });
   }
 
@@ -59,17 +60,18 @@ export class CreateShipComponent implements OnInit {
         dangerousCargo: formValue.dangerousCargo,
       };
 
-      this.profileService.createSpaceship(spaceShipDTO).subscribe({
-        next: (newSpaceship) => {
-          console.log('Ship added successfully:', newSpaceship);
-          this.isLoading = false;
-        },
-        error: (err) => {
-          console.error('Error adding ship:', err);
-          this.errorMessage = 'Failed to add ship.';
-          this.isLoading = false;
-        },
-      });
+      // this.profileService.createSpaceship(spaceShipDTO).subscribe({
+      //   next: (newSpaceship) => {
+      //     console.log('Ship added successfully:', newSpaceship);
+      //     this.isLoading = false;
+      //     this.createShipForm.reset({ size: 'S', dangerousCargo: false });
+      //   },
+      //   error: (err) => {
+      //     console.error('Error adding ship:', err);
+      //     this.errorMessage = 'Failed to add ship.';
+      //     this.isLoading = false;
+      //   },
+  //     });
     }
   }
 }

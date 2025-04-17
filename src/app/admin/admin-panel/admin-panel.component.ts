@@ -7,6 +7,7 @@ import {RouterLink} from '@angular/router';
 import {DockManagementComponent} from '../dock-management/dock-management.component';
 import {ReservationService} from '../../shared/services/reservation.service';
 import {reservation} from '../../shared/models/reservation-model';
+import {ReservationCardComponent} from '../../userpage/feature/user-page/reservation-card/reservation-card.component';
 
 @Component({
   selector: 'app-admin-panel',
@@ -15,13 +16,15 @@ import {reservation} from '../../shared/models/reservation-model';
     NgIf,
     TranslatePipe,
     RouterLink,
-    NgForOf
+    NgForOf,
+
   ],
   styleUrls: ['./admin-panel.component.scss']
 })
 export class AdminPanelComponent implements OnInit {
-  loginService = inject(LoginService);
-  reservationService = inject(ReservationService);
+  public loginService = inject(LoginService);
+  private reservationService = inject(ReservationService);
+
 
   reservations: Signal<reservation[] | null> = this.reservationService.getUserReservation();
   isAdmin = this.loginService.getIsAdmin();
@@ -38,4 +41,9 @@ export class AdminPanelComponent implements OnInit {
   }
 
   protected readonly DockManagementComponent = DockManagementComponent;
+
+
+  cancelReservation(id: number) {
+    
+  }
 }

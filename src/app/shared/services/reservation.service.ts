@@ -23,12 +23,13 @@ export class ReservationService {
 
 
   public loadUserReservations(): Observable<reservation[]> {
-    return this.httpClient.get<reservation[]>(`${environment.API_URL}/profile/reservations`)
-      .pipe(tap(reservations => {
-        if (reservations) {
-          this.userReservations.set(reservations);
-        }
-      }));
+    return this.httpClient
+      .get<reservation[]>(`${environment.API_URL}/reservation/getUpcomingReservations`)
+      .pipe(
+        tap(res => {
+          if (res) this.reservation.set(res);
+        })
+      );
   }
 
   public loadUserReservation(): Observable<reservation[]> {
