@@ -8,6 +8,10 @@
     "logoAlt": "Logo of Super Space"
   },
 
+  "dock-map": {
+    "docklevel": "Dock level"
+  },
+
   "reservation-card": {
     "reservatienummer": "Reservation number #",
     "start": "Starttime",
