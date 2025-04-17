@@ -1,12 +1,13 @@
 <section id="ship-card">
   <section id="ship-image-card">
-    <p id="ship-title">Dock #{{maintenance().dock.level + "-" + maintenance().dock.dockNummer}}</p>
-    <a id="reservation-cancel-button" (click)="cancelMaintenance(maintenance().id)">Cancel Maintenance</a>
-    <p class="ship-info">Starttijd: {{maintenance().startTime}}</p>
-    <p class="ship-info">Endtime: {{maintenance().endTime}}</p>
-    <p class="ship-info">Dock nummer: {{maintenance().dock.dockNummer}}</p>
-    <p class="ship-info">Dock niveau: {{maintenance().dock.level}}</p>
-    <p class="ship-info">Dock grootte: {{maintenance().dock.size}}</p>
+    <p id="ship-title">Dock #{{ maintenance().dock.level + "-" + maintenance().dock.dockNummer }}</p>
+    <a id="reservation-cancel-button"
+       (click)="cancelMaintenance(maintenance().id)">{{ 'admin.maintenance.cancel' | translate }}</a>
+    <p class="ship-info">{{ 'admin.Starttijd' | translate }} {{ ': ' + maintenance().startTime }}</p>
+    <p class="ship-info">{{ 'admin.Eindtijd' | translate }} {{ ': ' + maintenance().endTime }}</p>
+    <p class="ship-info">{{ 'admin.DockNumber' | translate }} {{ ': ' + maintenance().dock.dockNummer }}</p>
+    <p class="ship-info">{{ 'admin.DockNiveau' | translate }} {{ ': ' + maintenance().dock.level }}</p>
+    <p class="ship-info">{{ 'admin.DockSize' | translate }} {{ ': ' + maintenance().dock.size }}</p>
 
   </section>
 

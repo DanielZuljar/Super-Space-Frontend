@@ -2,7 +2,7 @@
   <img
     src="https://i.ibb.co/hFLYbstJ/image-removebg-preview-1.png"
     [routerLink]="['/']"
-    alt="Logo van Super Space"
+    [alt]="'header.logoAlt' | translate"
   />
   @if(loggedIn()){
     <li>
