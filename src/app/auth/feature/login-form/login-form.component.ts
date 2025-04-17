@@ -8,7 +8,7 @@ import {
 import passwordValidator from '../register-form/passwordValidator';
 import { LoginService } from '../../../shared/services/login.service';
 import { Router } from '@angular/router';
-import {TranslatePipe} from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login-form',
@@ -20,6 +20,7 @@ export class LoginFormComponent {
   private loginService = inject(LoginService);
   private destroyRef = inject(DestroyRef);
   private router = inject(Router);
+  protected failedLogin = false;
 
   protected loginForm = new FormGroup({
     username: new FormControl('', [Validators.required]),
@@ -48,7 +49,9 @@ export class LoginFormComponent {
         next: () => {
           this.router.navigateByUrl('/');
         },
-        error: () => {},
+        error: () => {
+          this.failedLogin = true;
+        },
       });
 
     this.destroyRef.onDestroy(() => subscription.unsubscribe());

@@ -43,8 +43,7 @@
     "text": "Welcome HellDiver, do you want a secured dock for your Space Ship? Here you can book one!, Have fun and keep safe."
   },
 
-
-  "switch-language":{
+  "switch-language": {
     "switchToNL": "Dutch",
     "switchToEN": "English",
     "switchToAU": "Aurebesh"
@@ -80,25 +79,26 @@
     "reservedAt": "Reserved at",
     "van": "from",
     "until": "until",
-    "Reservatienummer" : "Reservation Number",
-    "DeleteReservation" : "Delete reservation",
-    "Starttijd" : "Starttime",
-    "Eindtijd" : "Endtime ",
-    "Geregistreerdschipnummer" : "Registerd shipnumber",
-    "DockNumber" : "Dock number",
-    "DockNiveau" : "Dock level",
+    "Reservatienummer": "Reservation Number",
+    "DeleteReservation": "Delete reservation",
+    "Starttijd": "Starttime",
+    "Eindtijd": "Endtime ",
+    "Geregistreerdschipnummer": "Registerd shipnumber",
+    "DockNumber": "Dock number",
+    "DockNiveau": "Dock level",
     "DockSize": "Dock size",
     "maintenance": {
       "title": "Docks",
       "cancel": "Cancel Maintenance"
     }
-      },
+  },
 
-  "login":{
+  "login": {
     "header": "Login",
     "username": "Username",
     "password": "Password",
-    "button": "Login"
+    "button": "Login",
+    "error": "Invalid username or password"
   },
 
   "register": {
