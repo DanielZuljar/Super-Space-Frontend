@@ -6,6 +6,14 @@ $bg-dark: #000000;
 $bg-gray: #1a1a1a;
 $bg-gray-light: #262626;
 
+.dock-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 .harbor {
   position: relative;
   width: 90vmin;
@@ -118,7 +126,6 @@ $bg-gray-light: #262626;
     right: 18%;
   }
 
-  // Status colors
   &.reserved {
     background-color: #e74c3c;
     color: white;
@@ -134,6 +141,11 @@ $bg-gray-light: #262626;
     color: white;
     border-color: #2980b9;
   }
+
+  &.unavailable {
+    background-color: #e74c3c;
+    color: white;
+  }
 }
 
 .center-icon {
@@ -147,7 +159,7 @@ $bg-gray-light: #262626;
   max-height: 70px;
   min-width: 40px;
   min-height: 40px;
-  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.1));
   transition: all 0.3s ease;
 }
 
@@ -229,4 +241,25 @@ $bg-gray-light: #262626;
       right: 16%;
     }
   }
+}
+
+p {
+  color: $yellow;
+}
+
+.harbor-level {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2em;
+  font-weight: bold;
+  color: $yellow;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.harbor-wrapper {
+  position: relative;
+  margin-top: 50px; /* Make space for the level indicator */
 }

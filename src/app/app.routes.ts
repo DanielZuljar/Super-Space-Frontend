@@ -34,18 +34,15 @@ const isUser: CanMatchFn = (route, segments) => {
 }
 
 
+
 export const routes: Routes = [
   {
     path: '',
     component: HomepageComponent,
   },
   {
-    path: 'reservation',
-    component: ReservationPageComponent,
-  },
-  {
     path: 'dockmap',
-    component: DockMapComponent,
+    component: ReservationPageComponent,
   },
   {
     path: 'login',
@@ -70,6 +67,10 @@ export const routes: Routes = [
     path: 'admin',
     component: AdminPanelComponent,
     canMatch: [isAdmin]
+  },
+  {
+    path: 'reservationform',
+    component: RegisterFormComponent,
   },
   {
     path: 'dock-management',

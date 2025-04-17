@@ -1,13 +1,14 @@
-import {Profile} from './profile-model';
-import {reservation} from './reservation-model';
+import { Profile } from './profile-model';
+import { reservation } from './reservation-model';
 
-export interface spaceship{
+// Use this single consistent interface (remove the duplicate SpaceShip interface)
+export interface spaceship {
+  id: number; // Changed from spaceshipId to match backend
   name: string;
-  id: number;
   profile: Profile;
   size: string;
   type: string;
   imageUrl: string;
   dangerous_cargo: boolean;
-  reservations: reservation[]
+  reservations: reservation[];
 }

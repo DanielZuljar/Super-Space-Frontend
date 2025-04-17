@@ -1,8 +1,9 @@
 import {inject, Injectable, Signal, signal} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {Observable, tap} from 'rxjs';
 import {environment} from '../../../environments/environment';
 import {reservation} from '../models/reservation-model';
+import { ReservationDTO } from '../models/dto/reservation-dto.model';
 
 @Injectable({
   providedIn: 'root'
@@ -31,6 +32,7 @@ export class ReservationService {
         })
       );
   }
+  private readonly apiUrl = environment.API_URL + '/reservation'; // Ensure this matches your backend path
 
   public loadUserReservation(): Observable<reservation[]> {
     return this.httpClient.get<reservation[]>(`${environment.API_URL}/profile/reservations`)
@@ -53,4 +55,12 @@ export class ReservationService {
     );
   }
 
+  createReservation(reservationData: ReservationDTO): Observable<any> {
+    console.log('Sending payload:', JSON.stringify(reservationData));
+    return this.httpClient.post(`${this.apiUrl}/post`, reservationData, {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+      }),
+    });
+  }
 }

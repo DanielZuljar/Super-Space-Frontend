@@ -1,32 +1,63 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, inject, Input, OnInit} from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
 import { DockService } from '../../../shared/services/dock.service';
 import { dock } from '../../../shared/models/dock-model';
+import {HttpClient} from '@angular/common/http';
+import {environment} from '../../../../environments/environment';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-dock-map',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './dock-map.component.html',
   styleUrl: './dock-map.component.scss',
+  providers: [DatePipe]
 })
 export class DockMapComponent implements OnInit {
-  constructor(private dockService: DockService) {}
+  @Input() dockLevel?: number;
   protected docks: dock[] = [];
+  private httpClient = inject(HttpClient);
+  private translate = inject(TranslateService);
+
+  constructor(private dockService: DockService, private datePipe: DatePipe) {}
 
   ngOnInit(): void {
-    console.log(
-      this.dockService.getAvailableDocks('2027-12-25_14:30:00').subscribe({
-        next: (docks) => {
-          this.docks = docks;
-          console.log('Docks:', this.docks);
-        },
-        error: (error) => {
-          console.error('Error fetching docks:', error);
-        },
-      })
-    );
+    const currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd_HH:mm:ss') ?? '';
+    console.log(currentDate)
+
+
+
+    this.dockService.getAvailableDocks(currentDate).subscribe({
+      next: (docks) => {
+        this.docks = docks;
+        console.log(this.docks)
+      },
+      error: (error) => {
+        console.error('Error fetching docks:', error);
+      },
+    })
   }
 
-  reserve(size: string, id: number) {
-    alert(`Reserving dock ${size}-${id}`);
+  reserve(id: number) {
+    for (const dock of this.docks) {
+      if (dock.id === id) {
+        alert("Dock Id: " + id);
+        return;
+      }
+    }
+    this.httpClient.get(
+      `${environment.API_URL}/dock/gettime/${id}`,
+      { responseType: 'text' }
+    ).subscribe({
+      next: (endtime: string) => {
+        alert(this.translate.instant('dock-map.unavailable') + endtime);
+      }
+    });
+
+  }
+
+  isDockAvailable(id: number): boolean {
+    return this.docks.some(dock => dock.id === id);
   }
 }

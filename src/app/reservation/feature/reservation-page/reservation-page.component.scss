@@ -1,0 +1,44 @@
+// reservation-page.component.scss
+$yellow: rgb(255, 231, 17);
+$yellow-light: rgb(255, 241, 85);
+$yellow-dark: rgb(230, 208, 15);
+
+$bg-dark: #000000;
+$bg-gray: #1a1a1a;
+$bg-gray-light: #262626;
+
+.reservation-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background-color: #111;
+  padding: 1rem;
+  gap: 2rem; // Adds space between the map and button
+}
+
+.reservation-button {
+  padding: 12px 24px;
+  background-color: $yellow;
+  color: $bg-dark;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background-color: $yellow-light;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    background-color: $yellow-dark;
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
