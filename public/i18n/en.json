@@ -40,7 +40,12 @@
   },
 
   "footer": {
-    "text": "Welcome HellDiver, do you want a secured dock for your Space Ship? Here you can book one!, Have fun and keep safe."
+    "text": "Welcome HellDiver, do you want a secured dock for your Space Ship? Here you can book one!, Have fun and keep safe.",
+    "ticker1": "WARNING: Enemy forces detected in your sector!",
+    "ticker2": "ALERT: Mandatory democracy enforcement required!",
+    "ticker3": "WARNING: Report all suspicious activity to your Democracy Officer!",
+    "ticker4": "ALERT: Remember your Liberty Day obligations!",
+    "ticker5": "WARNING: Stay vigilant against alien propaganda!"
   },
 
 

@@ -40,7 +40,12 @@
   },
 
   "footer": {
-    "text": "Welkom HellDiver, wil je een beveiligde haven voor je ruimteschip? Hier kun je er een boeken! Veel plezier en blijf veilig."
+    "text": "Welkom HellDiver, wil je een beveiligde haven voor je ruimteschip? Hier kun je er een boeken! Veel plezier en blijf veilig.",
+    "ticker1": "WAARSCHUWING: Vijandige entiteiten in uw sector vastgesteld!",
+    "ticker2": "MELDING: Verplichte democratische handhaving vereist!",
+    "ticker3": "WAARSCHUWING: Meld alle verdachte activiteit aan uw Officier van Democratie!",
+    "ticker4": "MELDING: Denk aan uw verplichtingen voor Vrijheidsdag!",
+    "ticker5": "WAARSCHUWING: Blijf alert voor alien propaganda!"
   },
 
 
