@@ -22,7 +22,8 @@
     "grootte": "Haven grootte: ",
     "type": "Type schip: ",
     "del": "Annuleer reservering",
-    "shipnumber": "Geregistreerd schipnummer: "
+    "shipnumber": "Geregistreerd schipnummer: ",
+    "shipsize": "Ship grootte: "
   },
 
   "create-ship": {
