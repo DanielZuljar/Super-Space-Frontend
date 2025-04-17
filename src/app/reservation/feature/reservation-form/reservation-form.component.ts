@@ -89,7 +89,6 @@ export class ReservationFormComponent implements OnInit {
     this.dockService.getAvailableDocks(formattedTime).subscribe({
       next: (docks) => {
         this.availableDocks = docks;
-        // Reset selected dock if it's no longer available
         if (
           this.selectedDock &&
           !this.availableDocks.some((d) => d.id === this.selectedDock?.id)
@@ -136,8 +135,8 @@ export class ReservationFormComponent implements OnInit {
     }
 
     const reservationData: ReservationDTO = {
-      startTime: formatDate(this.startTime, 'yyyy-MM-dd_hh:mm:ss', 'en'),
-      endTime: formatDate(this.endTime, 'yyyy-MM-dd_hh:mm:ss', 'en'),
+      startTime: formatDate(this.startTime, 'yyyy-MM-dd_HH:mm:ss', 'en'),
+      endTime: formatDate(this.endTime, 'yyyy-MM-dd_HH:mm:ss', 'en'),
       dockId: this.selectedDock.id,
       spaceShipId: this.selectedShip.id,
     };
@@ -149,7 +148,6 @@ export class ReservationFormComponent implements OnInit {
         this.resetForm();
         this.isLoading = false;
 
-        // Clear success message after 5 seconds
         setTimeout(() => {
           this.successMessage = '';
         }, 5000);
@@ -158,7 +156,7 @@ export class ReservationFormComponent implements OnInit {
         console.error('Reservation error:', err);
         this.errorMessage =
           err.error?.message ||
-          err.error?.text || // This will catch the "reservation placed." text
+          err.error?.text ||
           'Failed to create reservation';
         this.isLoading = false;
       },
