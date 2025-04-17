@@ -1,0 +1,43 @@
+$yellow: rgb(255, 231, 17);
+$yellow-light: rgb(255, 241, 85);
+$yellow-dark: rgb(230, 208, 15);
+
+$bg-dark: #000000;
+$bg-gray: #1a1a1a;
+$bg-gray-light: #262626;
+
+form {
+  margin-bottom: 5rem;
+
+  p {
+    display: flex;
+    flex-direction: column;
+
+    input {
+      width: 15rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: $yellow;
+      color: $bg-dark;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      margin-top: 1rem;
+
+      &:hover {
+        background-color: $yellow-dark;
+      }
+
+      &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
