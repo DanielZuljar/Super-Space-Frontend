@@ -44,6 +44,13 @@
     "switchToEN": "Engels"
   },
 
+  "font-size": {
+    "fontSize": "Letter grootte",
+    "small": "Klein",
+    "medium": "Middel",
+    "large": "Groot"
+  },
+
   "user-page": {
     "myProfile": "Mijn profiel",
     "faction": "Factie:",
