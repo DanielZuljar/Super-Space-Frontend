@@ -46,7 +46,8 @@
   "user-page": {
     "myProfile": "My profile",
     "faction": "Faction:",
-    "myShip": "My ships:"
+    "myShip": "My ships:",
+    "reservation": "My reservations:"
   },
 
   "homepage": {
