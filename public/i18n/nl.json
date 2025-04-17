@@ -8,6 +8,10 @@
     "logoAlt": "Logo of Super Space"
   },
 
+  "dock-map": {
+    "docklevel": "Haven niveau"
+  },
+
   "reservation-card": {
     "reservatienummer": "Reservatienummer #",
     "start": "Starttijd",
@@ -35,7 +39,7 @@
   },
 
   "footer": {
-    "text": "Welkom Hell Diver, wil je een beveiligde steiger voor je ruimteschip? Hier kun je er een boeken! Veel plezier en blijf veilig."
+    "text": "Welkom Hell Diver, wil je een beveiligde haven voor je ruimteschip? Hier kun je er een boeken! Veel plezier en blijf veilig."
   },
 
 
