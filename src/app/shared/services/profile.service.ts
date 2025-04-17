@@ -1,4 +1,4 @@
-import { inject, Injectable, Signal, signal } from '@angular/core';
+import { effect, inject, Injectable, Signal, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Profile } from '../models/profile-model';
 import { Observable, tap } from 'rxjs';
@@ -14,7 +14,17 @@ export class ProfileService {
   private httpClient = inject(HttpClient);
   private profile = signal<Profile | null>(null);
   private loginService = inject(LoginService);
+  private isLoggedIn = this.loginService.getLoggedIn();
   private apiUrl = `${environment.API_URL}/spaceships`;
+
+  constructor(private http: HttpClient) {
+    effect(() => {
+      if (!this.isLoggedIn()) {
+        this.profile.set(null);
+      }
+    });
+  }
+
 
   public getProfile(): Signal<Profile | null> {
     return this.profile.asReadonly();
