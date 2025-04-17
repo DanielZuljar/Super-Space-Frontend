@@ -30,8 +30,8 @@ export class ProfileService {
       })
     );
   }
-  createSpaceship(spaceShipDTO: any) {
-    return this.httpClient.post('/spaceship', spaceShipDTO);
+  createSpaceship(spaceShipDTO: spaceship) {
+    return this.httpClient.post('http://localhost:8080/spaceship', spaceShipDTO);
   }
   public setProfile(updatedProfile: Profile): void {
     this.profile.set(updatedProfile);

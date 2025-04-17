@@ -6,7 +6,7 @@
   <a id="dockManagmentLink" [routerLink]="['/dock-management']">{{'admin.dockmanagement' | translate}}</a>
 
   <button *ngIf="isAdmin()" (click)="loadAllReservations()">
-    Load All Upcoming Reservations
+    {{'admin.loadupcoming' | translate}}
   </button>
 
 
@@ -14,14 +14,14 @@
     <section *ngFor="let res of resList" id="ship-card">
       <img [src]="res.spaceShip.imageUrl" width="220" height="219" />
       <section id="ship-image-card">
-        <p id="ship-title">Reservatienummer #{{ res.id }}</p>
-        <a id="reservation-cancel-button" (click)="cancelReservation(res.id)">Delete reservation</a>
-        <p class="ship-info">Starttijd: {{ res.startTime }}</p>
-        <p class="ship-info">Endtime: {{ res.endTime }}</p>
-        <p class="ship-info">Geregistreerd schipnummer: {{ res.spaceShip.id }}</p>
-        <p class="ship-info">Dock nummer: {{ res.dock.id }}</p>
-        <p class="ship-info">Dock niveau: {{ res.dock.level }}</p>
-        <p class="ship-info">Dock grootte: {{ res.dock.size }}</p>
+        <p id="ship-title">{{'admin.Reservatienummer' | translate}}#{{ res.id }}</p>
+        <a id="reservation-cancel-button" (click)="cancelReservation(res.id)">{{'admin.DeleteReservation' | translate}}</a>
+        <p class="ship-info">{{'admin.Starttijd' | translate}}: {{ res.startTime }}</p>
+        <p class="ship-info">{{'admin.Eindtijd' | translate}}: {{ res.endTime }}</p>
+        <p class="ship-info">{{'admin.Geregistreerdschipnummer' | translate}} {{ res.spaceShip.id }}</p>
+        <p class="ship-info">{{'admin.DockNumber' | translate}}: {{ res.dock.id }}</p>
+        <p class="ship-info">{{'admin.DockNiveau' | translate}}: {{ res.dock.level }}</p>
+        <p class="ship-info">{{'admin.DockSize' | translate}}: {{ res.dock.size }}</p>
       </section>
     </section>
 
@@ -31,3 +31,5 @@
 <ng-template #noAccess>
   <p>{{'admin.error' | translate}}</p>
 </ng-template>
+
+</div>

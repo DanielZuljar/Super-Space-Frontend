@@ -64,8 +64,16 @@
     "reservations": "Reservations:",
     "reservedAt": "Reserved at",
     "van": "from",
-    "until": "until"
-  },
+    "until": "until",
+    "Reservatienummer" : "Reservation Number",
+    "DeleteReservation" : "Delete reservation",
+    "Starttijd" : "Starttime",
+    "Eindtijd" : "Endtime ",
+    "Geregistreerdschipnummer" : "Registerd shipnumber",
+    "DockNumber" : "Dock number",
+    "DockNiveau" : "Dock niveau",
+    "DockSize": "Dock size"
+      },
 
   "login":{
     "header": "Login",
