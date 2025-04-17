@@ -4,7 +4,8 @@
     "register": "Register",
     "account": "Profile",
     "logout": "Logout",
-    "adminpanel": "Admin panel"
+    "adminpanel": "Admin panel",
+    "logoAlt": "Logo of Super Space"
   },
 
   "reservation-card": {
@@ -72,8 +73,12 @@
     "Eindtijd" : "Endtime ",
     "Geregistreerdschipnummer" : "Registerd shipnumber",
     "DockNumber" : "Dock number",
-    "DockNiveau" : "Dock niveau",
-    "DockSize": "Dock size"
+    "DockNiveau" : "Dock level",
+    "DockSize": "Dock size",
+    "maintenance": {
+      "title": "Docks",
+      "cancel": "Cancel Maintenance"
+    }
       },
 
   "login":{

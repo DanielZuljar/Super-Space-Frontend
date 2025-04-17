@@ -2,13 +2,15 @@ import { Component, DestroyRef, inject, input } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MaintenanceService } from '../../../shared/services/maintenance.service';
 import { formatDate } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 
 @Component({
   selector: 'app-maintenance-form',
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    TranslatePipe
   ],
   templateUrl: './maintenance-form.component.html',
   styleUrl: './maintenance-form.component.scss'
