@@ -1,6 +1,15 @@
 <section id="profile-section">
   <h1>{{ 'user-page.myProfile' | translate }}</h1>
 
+  <button (click)="toggleAddShipForm()" class="add-ship-btn">
+    {{ showAddShipForm ? 'Cancel' : 'Add new SpaceShip' }}
+  </button>
+
+  <app-create-ship
+    *ngIf="showAddShipForm"
+    (shipAdded)="onShipAdded($event)"
+  ></app-create-ship>
+
   <p>{{ 'user-page.faction' | translate }} {{profile?.faction}}</p>
   <h2>{{'user-page.reservation' | translate}}</h2>
   @if (reservations){
