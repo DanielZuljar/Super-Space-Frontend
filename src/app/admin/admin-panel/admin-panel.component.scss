@@ -47,12 +47,12 @@
     font-size: 0.875rem;
     cursor: pointer;
     transition: background-color 0.2s;
-    border: none;    text-decoration: none;
+    border: none;
+    text-decoration: none;
 
     &:hover {
       background-color: #dcc426;
     }
-
   }
 
   .ship-info {
@@ -78,9 +78,7 @@
   }
 }
 
-@media (max-width: 768px)
-{
-
+@media (max-width: 768px) {
   #ship-card {
     flex-direction: column;
     min-width: auto;
@@ -99,9 +97,7 @@
 
   .admin-panel {
     padding: 1rem;
-    .reservation-list
-    {
-
+    .reservation-list {
       grid-template-columns: 1fr;
     }
   }

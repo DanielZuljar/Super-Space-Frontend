@@ -48,7 +48,6 @@
     "ticker5": "WAARSCHUWING: Blijf alert voor alien propaganda!"
   },
 
-
   "switch-language": {
     "switchToNL": "Nederlands",
     "switchToEN": "Engels",
@@ -85,13 +84,13 @@
     "reservedAt": "gereserveerd bij",
     "van": "from",
     "until": "tot",
-    "Reservatienummer" : "Reservatie Nummer",
-    "DeleteReservation" : "Verwijder Reservaties",
-    "Starttijd" : "Starttijd",
-    "Eindtijd" : "Eindtijd ",
-    "Geregistreerdschipnummer" : "Geregistreerd schipnummer",
-    "DockNumber" : "Dock nummer",
-    "DockNiveau" : "Dock niveau",
+    "Reservatienummer": "Reservatie Nummer",
+    "DeleteReservation": "Verwijder Reservaties",
+    "Starttijd": "Starttijd",
+    "Eindtijd": "Eindtijd ",
+    "Geregistreerdschipnummer": "Geregistreerd schipnummer",
+    "DockNumber": "Dock nummer",
+    "DockNiveau": "Dock niveau",
     "DockSize": "Dock grootte",
     "maintenance": {
       "cancel": "Onderhoud Annuleren",
@@ -99,11 +98,12 @@
     }
   },
 
-  "login":{
+  "login": {
     "header": "Inloggen",
     "username": "Gebruikersnaam",
     "password": "Wachtwoord",
-    "button": "Inloggen"
+    "button": "Inloggen",
+    "error": "fout invoer wachtwoord of email"
   },
 
   "register": {

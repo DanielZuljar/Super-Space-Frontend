@@ -1,5 +1,7 @@
+$bg-gray: #1a1a1a;
+
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Monda:wght@400..700&display=swap");
-*{
+* {
   margin: 0;
   font-family: var(--base-font-family), sans-serif;
 }
@@ -9,7 +11,7 @@
   --base-font-family: "Monda";
 }
 
-html{
+html {
   font-size: var(--base-font-size);
 }
 body {
@@ -22,5 +24,5 @@ body {
 
 @font-face {
   font-family: Aurebesh;
-  src: url('../public/fonts/AurebeshAF-Canon.otf') format("opentype");
+  src: url("../public/fonts/AurebeshAF-Canon.otf") format("opentype");
 }
