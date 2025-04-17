@@ -1,1 +1,18 @@
-<p>dock-management works!</p>
+<h1>Docks</h1>
+<ul>
+  @for(dock of docks(); track dock.id) {
+    <li>
+      <p [class.selected]="selectedDock?.id === dock.id" (click)="selectDock(dock.id)" >
+        {{dock.level + '-' + dock.dockNummer}}
+      </p>
+    </li>
+  }
+</ul>
+@if(selectedDock){
+  <app-maintenance-form [dockId]="selectedDock.id"/>
+  <ol>
+    @for(maintenance of selectedDockMaintenance(); track maintenance.id){
+      <app-maintenance [maintenance]="maintenance" (cancel)="cancelMaintenance($event)"/>
+    }
+  </ol>
+}

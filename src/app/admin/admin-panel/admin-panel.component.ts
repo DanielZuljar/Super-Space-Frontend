@@ -38,12 +38,16 @@ export class AdminPanelComponent implements OnInit {
 
   loadAllReservations(): void {
     this.reservationService.loadUserReservations().subscribe();
+    console.log("Reserveringen geladen!")
   }
 
   protected readonly DockManagementComponent = DockManagementComponent;
 
 
-  cancelReservation(id: number) {
-    
+  cancelReservation(id: number): void {
+    this.reservationService.cancelReservation(String(id));
+    this.loadAllReservations();
+    console.log("Deleted reservation" + id);
   }
+
 }

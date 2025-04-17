@@ -1,0 +1,13 @@
+<section id="ship-card">
+  <section id="ship-image-card">
+    <p id="ship-title">Dock #{{maintenance().dock.level + "-" + maintenance().dock.dockNummer}}</p>
+    <a id="reservation-cancel-button" (click)="cancelMaintenance(maintenance().id)">Cancel Maintenance</a>
+    <p class="ship-info">Starttijd: {{maintenance().startTime}}</p>
+    <p class="ship-info">Endtime: {{maintenance().endTime}}</p>
+    <p class="ship-info">Dock nummer: {{maintenance().dock.dockNummer}}</p>
+    <p class="ship-info">Dock niveau: {{maintenance().dock.level}}</p>
+    <p class="ship-info">Dock grootte: {{maintenance().dock.size}}</p>
+
+  </section>
+
+</section>

@@ -44,7 +44,7 @@ export class ReservationService {
 
   public cancelReservation(reservationId : string | undefined){
     this.httpClient.delete(
-      (environment.API_URL + '/profile/cancelReservation/' + reservationId),
+      (`${environment.API_URL}/reservation/${reservationId}`),
     ).subscribe({
       next: () => {
         console.log("Object deleted")

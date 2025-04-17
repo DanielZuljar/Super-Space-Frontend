@@ -1,56 +1,58 @@
-<div class="create-ship-container">
-  <h2>Add New Ship</h2>
+<section class="create-ship-form">
+  <h2>Nieuw Schip Toevoegen</h2>
+
   <form [formGroup]="createShipForm" (ngSubmit)="onSubmit()">
-    <div class="form-column ship-info">
-      <div class="form-group">
-        <label>Ship Size</label>
-        <div class="radio-group">
-          <label class="radio-option">
-            <input type="radio" formControlName="size" value="S" checked />
-            <span>S</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" formControlName="size" value="M" />
-            <span>M</span>
-          </label>
-          <label class="radio-option">
-            <input type="radio" formControlName="size" value="L" />
-            <span>L</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="ship-type">Ship Type</label>
-        <select formControlName="type" id="ship-type" required>
-          <option value="" disabled selected>Select ship type</option>
-          <option value="civilian">Civilian</option>
-          <option value="cargo">Cargo</option>
-          <option value="trade">Trade</option>
-          <option value="military">Military</option>
-        </select>
-        <div *ngIf="createShipForm.get('type')?.invalid && createShipForm.get('type')?.touched">
-          Ship type is required.
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="image">Image</label>
-        <input type="text" formControlName="imageLink" id="image" placeholder="image url" required />
-        <div *ngIf="createShipForm.get('imageLink')?.invalid && createShipForm.get('imageLink')?.touched">
-          Valid image URL is required.
-        </div>
-      </div>
-
-      <div class="form-group checkbox-group">
-        <input type="checkbox" formControlName="dangerousCargo" id="dangerous-cargo" />
-        <label for="dangerous-cargo">Carrying dangerous cargo</label>
-      </div>
+    <div>
+      <label for="name">Naam van het Schip:</label>
+      <input id="name" formControlName="name" type="text" required />
     </div>
 
-    <button type="submit" [disabled]="isLoading || createShipForm.invalid">Add Ship</button>
+    <div>
+      <label for="size">Size of the space ship:</label>
+      <select id="size" formControlName="size">
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+      </select>
+    </div>
 
-    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
-    <div *ngIf="isLoading">Loading...</div>
+    <div>
+      <label for="type">Type Schip:</label>
+      <select id="type" formControlName="type">
+        <option value="">Select</option>
+        <option value="cargo">Cargo</option>
+        <option value="trade">Trade</option>
+        <option value="civilian">Civilian</option>
+        <option value="military">Military</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="imageUrl">Ship image Url:</label>
+      <input
+        id="imageUrl"
+        formControlName="imageLink"
+        type="url"
+        required
+      />
+    </div>
+
+    <div>
+      <label for="dangerousCargo">Is the Cargo dangerous:</label>
+      <input
+        id="dangerousCargo"
+        type="checkbox"
+        formControlName="dangerousCargo"
+        [disabled]="createShipForm.get('type')?.value !== 'trade'"
+      />
+    </div>
+
+    <button type="submit" [disabled]="isLoading || createShipForm.invalid">
+      {{ isLoading ? 'loading' : 'Add new SHip to profile' }}
+    </button>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
   </form>
-</div>
+</section>

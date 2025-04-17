@@ -30,22 +30,9 @@ export class ProfileService {
       })
     );
   }
-
-  // public createSpaceship(spaceShipDTO: SpaceShipDTO): Observable<spaceship> {
-  //   return this.httpClient.post<spaceship>(this.apiUrl, spaceShipDTO).pipe(
-  //     tap((newSpaceship) => {
-  //       const currentProfile = this.profile.get();
-  //       if (currentProfile) {
-  //         this.profile.set({
-  //           ...currentProfile,
-  //           spaceShips: [...(currentProfile.spaceShips || []), newSpaceship],
-  //         });
-  //       }
-  //     })
-  //   );
-  // }
-
-  // Optional: Method to set the updated profile
+  createSpaceship(spaceShipDTO: spaceship) {
+    return this.httpClient.post('http://localhost:8080/spaceship', spaceShipDTO);
+  }
   public setProfile(updatedProfile: Profile): void {
     this.profile.set(updatedProfile);
   }

@@ -1,5 +1,5 @@
 import {reservation} from './reservation-model';
-import {maintenance} from './maintenance-model';
+import {Maintenance} from './maintenance-model';
 
 export interface dock{
   id: number;
@@ -7,5 +7,5 @@ export interface dock{
   dockNummer: number;
   size: string;
   reservations: reservation[];
-  maintenances: maintenance[];
+  maintenances: Maintenance[];
 }

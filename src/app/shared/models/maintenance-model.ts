@@ -1,8 +1,8 @@
 import {dock} from './dock-model';
 
-export interface maintenance{
-  maintenanceId: number;
+export interface Maintenance {
+  id: number;
   dock: dock;
-  start_time: Date;
-  end_time: Date;
+  startTime: Date;
+  endTime: Date;
 }
