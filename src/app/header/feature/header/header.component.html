@@ -16,5 +16,25 @@
       <a [routerLink]="['/register']">{{ "header.register" | translate }}</a>
     </li>
   }
+
+  <div class="font-size-dropdown">
+    <button class="dropdown-toggle">
+      {{ 'font-size.fontSize' | translate }}
+    </button>
+    <ul class="dropdown-menu">
+      <li (click)="setFontSize('14px')" [class.active]="currentSize === '14px'">
+        {{ 'font-size.small' | translate }}
+      </li>
+      <li (click)="setFontSize('16px')" [class.active]="currentSize === '16px'">
+        {{ 'font-size.medium' | translate }}
+      </li>
+      <li (click)="setFontSize('20px')" [class.active]="currentSize === '20px'">
+        {{ 'font-size.large' | translate }}
+      </li>
+    </ul>
+  </div>
 </nav>
+
+
+
 <app-language-selector> </app-language-selector>

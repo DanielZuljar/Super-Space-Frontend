@@ -8,6 +8,10 @@
     "logoAlt": "Logo of Super Space"
   },
 
+  "dock-map": {
+    "docklevel": "Dock level"
+  },
+
   "reservation-card": {
     "reservatienummer": "Reservation number #",
     "start": "Starttime",
@@ -35,13 +39,20 @@
   },
 
   "footer": {
-    "text": "Welcome Hell Diver, do you want a secured dock for your Space Ship? Here you can book one!, Have fun and keep safe."
+    "text": "Welcome HellDiver, do you want a secured dock for your Space Ship? Here you can book one!, Have fun and keep safe."
   },
 
 
   "switch-language":{
     "switchToNL": "Dutch",
     "switchToEN": "English"
+  },
+
+  "font-size": {
+    "fontSize": "Font Size",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large"
   },
 
   "user-page": {

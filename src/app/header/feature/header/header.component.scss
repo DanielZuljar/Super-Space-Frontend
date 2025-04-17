@@ -59,3 +59,59 @@ a:active {
   background-color: #fcf5b2;
   transition: none;
 }
+
+.font-size-dropdown {
+  position: relative;
+  display: inline-block;
+  margin-right: 2rem;
+  display: flex;
+  justify-content: flex-start;
+
+  .dropdown-toggle {
+    background-color: #040404;
+    color: white;
+    border: 2px solid #ffe711;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .dropdown-toggle:hover {
+    background-color: #ffe711;
+    color: #040404;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right:0;
+    background-color: #040404;
+    border: 2px solid #ffe711;
+    width: 150%;
+    display: none;
+    flex-direction: column;
+    z-index: 5;
+    flex-wrap: wrap;
+  }
+
+  &:hover .dropdown-menu {
+    display: flex;
+  }
+
+  li {
+    padding: 0.5rem 1rem;
+    color: white;
+    cursor: pointer;
+    border-bottom: 1px solid #ffe711;
+  }
+
+  li:hover {
+    background-color: #ffe711;
+    color: #040404;
+  }
+
+  li.active {
+    background-color: #fcf5b2;
+    color: #040404;
+  }
+}

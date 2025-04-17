@@ -3,3 +3,18 @@
   margin: 0;
   font-family: "Monda", sans-serif;
 }
+
+:root {
+  --base-font-size: 16px;
+}
+
+html{
+  font-size: var(--base-font-size);
+}
+body {
+  font-size: var(--base-font-size);
+}
+
+body {
+  padding-bottom: 55px;
+}
