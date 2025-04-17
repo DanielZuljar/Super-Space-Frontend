@@ -12,7 +12,11 @@ import { DockMapComponent } from '../dock-map/dock-map.component';
 export class ReservationPageComponent {
   constructor(private router: Router) {}
 
-  navigateToReservationForm() {
+  protected navigateToReservationForm() {
     this.router.navigate(['/reservationform']);
+  }
+
+  protected navigateToDockDetails(dockId: number) {
+    this.router.navigate(['/dock-details', dockId]);
   }
 }

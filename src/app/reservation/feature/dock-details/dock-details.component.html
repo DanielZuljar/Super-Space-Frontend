@@ -1,0 +1,31 @@
+<div class="reservation-container">
+  <div class="reservation-form">
+    @if (nextAvailable()) {
+      <div class="reservation-group">
+        <p>
+          Next time dock available:
+        </p>
+        <p>
+          {{ nextAvailable()! | date : 'd-M-yyyy h:mm:ss' }}
+        </p>
+      </div>
+    }
+    @if (dangerousCargo) {
+      <div class="reservation-group">
+        <p>
+          Dock is unavailable, because of dangerous cargo nearby.
+        </p>
+      </div>
+    }
+    @if (available) {
+      <div class="reservation-group">
+        <p>
+          Dock is available continue to reserve!
+        </p>
+      </div>
+    }
+    <button class='reservation-btn' (click)="navigateToDockMap()">Go back to map</button>
+    <button *ngIf="available" class='reservation-btn' [disabled]="!available" (click)="navigateToReservationForm()">Reservation Form
+    </button>
+  </div>
+</div>

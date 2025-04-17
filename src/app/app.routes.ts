@@ -11,6 +11,7 @@ import {inject} from '@angular/core';
 import {LoginService} from './shared/services/login.service';
 import {DockManagementComponent} from './admin/dock-management/dock-management.component';
 import {ReservationFormComponent} from './reservation/feature/reservation-form/reservation-form.component';
+import { DockDetailsComponent } from './reservation/feature/dock-details/dock-details.component';
 
 const isAdmin: CanMatchFn = (route, segments) => {
   const loginService = inject(LoginService);
@@ -44,6 +45,9 @@ export const routes: Routes = [
   {
     path: 'dockmap',
     component: ReservationPageComponent,
+  }, {
+    path: 'dock-details/:dockId',
+    component: DockDetailsComponent,
   },
   {
     path: 'login',

@@ -40,4 +40,11 @@ export class DockService {
       );
   }
 
+  public getNextAvailable(dockId: number): Observable<string> {
+    return this.httpClient.get(
+      `${environment.API_URL}/dock/gettime/${dockId}`,
+      { responseType: 'text' }
+    )
+  }
+
 }

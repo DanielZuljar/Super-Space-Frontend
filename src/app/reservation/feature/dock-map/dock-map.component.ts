@@ -1,4 +1,4 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
+import { Component, inject, Input, OnInit, output } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { DockService } from '../../../shared/services/dock.service';
 import { dock } from '../../../shared/models/dock-model';
@@ -16,6 +16,7 @@ import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 })
 export class DockMapComponent implements OnInit {
   @Input() dockLevel?: number;
+  public selectDock = output<number>()
   protected docks: dock[] = [];
   private httpClient = inject(HttpClient);
   private translate = inject(TranslateService);
@@ -40,21 +41,21 @@ export class DockMapComponent implements OnInit {
   }
 
   reserve(id: number) {
-    for (const dock of this.docks) {
-      if (dock.id === id) {
-        alert("Dock Id: " + id);
-        return;
-      }
-    }
-    this.httpClient.get(
-      `${environment.API_URL}/dock/gettime/${id}`,
-      { responseType: 'text' }
-    ).subscribe({
-      next: (endtime: string) => {
-        alert(this.translate.instant('dock-map.unavailable') + endtime);
-      }
-    });
-
+    // for (const dock of this.docks) {
+    //   if (dock.id === id) {
+    //     alert("Dock Id: " + id);
+    //     return;
+    //   }
+    // }
+    // this.httpClient.get(
+    //   `${environment.API_URL}/dock/gettime/${id}`,
+    //   { responseType: 'text' }
+    // ).subscribe({
+    //   next: (endtime: string) => {
+    //     alert(this.translate.instant('dock-map.unavailable') + endtime);
+    //   }
+    // });
+    this.selectDock.emit(id);
   }
 
   isDockAvailable(id: number): boolean {

@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 export function AuthorizationInterceptor(request: HttpRequest<any>, next: HttpHandlerFn): any {
   const loginService = inject(LoginService);
 
-  if (request.url.startsWith(`${environment.API_URL}/auth`)) {
+  if (request.url.startsWith(`${environment.API_URL}/auth`) || request.url.startsWith(`${environment.API_URL}/dock`)) {
     return next(request);
   }
 
