@@ -13,8 +13,16 @@ export class SwitchLanguageComponent {
 
   private translateService = inject(TranslateService)
 
-  switchLanguage(language: string) {
+  constructor() {
+    const lang = localStorage.getItem('language');
+    if (lang) {
+      this.switchLanguage(lang);
+    }
+  }
 
+  protected switchLanguage(language: string): void {
+
+    localStorage.setItem('language', language);
     if (language === 'au') {
       document.documentElement.style.setProperty('--base-font-family', 'Aurebesh');
       this.translateService.use('en');
