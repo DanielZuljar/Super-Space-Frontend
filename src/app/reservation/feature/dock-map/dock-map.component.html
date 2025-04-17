@@ -1,49 +1,197 @@
 <div class="dock-container">
-  <div class="harbor">
-    <p>{{ 'dock-map.docklevel' | translate }}: 1</p>
-    <div class="dock L left" [ngClass]="{'unavailable': !isDockAvailable(10)}" (click)="reserve(10)">L</div>
-    <div class="dock L right" [ngClass]="{'unavailable': !isDockAvailable(4)}" (click)="reserve(4)">L</div>
+  <div class="harbor-wrapper">
+    <div class="harbor-level">{{ "dock-map.docklevel" | translate }}: 1</div>
+    <div class="harbor">
+      <div
+        class="dock L left"
+        [ngClass]="{ unavailable: !isDockAvailable(10) }"
+        (click)="reserve(10)"
+      >
+        L
+      </div>
+      <div
+        class="dock L right"
+        [ngClass]="{ unavailable: !isDockAvailable(4) }"
+        (click)="reserve(4)"
+      >
+        L
+      </div>
 
-    <div class="dock M top-center" [ngClass]="{'unavailable': !isDockAvailable(1)}" (click)="reserve(1)">M</div>
-    <div class="dock M bottom-center" [ngClass]="{'unavailable': !isDockAvailable(7)}" (click)="reserve(7)">M</div>
+      <div
+        class="dock M top-center"
+        [ngClass]="{ unavailable: !isDockAvailable(1) }"
+        (click)="reserve(1)"
+      >
+        M
+      </div>
+      <div
+        class="dock M bottom-center"
+        [ngClass]="{ unavailable: !isDockAvailable(7) }"
+        (click)="reserve(7)"
+      >
+        M
+      </div>
 
-    <div class="dock S top-left" [ngClass]="{'unavailable': !isDockAvailable(11)}" (click)="reserve(11)">S</div>
-    <div class="dock S top-mid-left" [ngClass]="{'unavailable': !isDockAvailable(12)}" (click)="reserve(12)">S</div>
-    <div class="dock S top-mid-right" [ngClass]="{'unavailable': !isDockAvailable(2)}" (click)="reserve(2)">S</div>
-    <div class="dock S top-right" [ngClass]="{'unavailable': !isDockAvailable(3)}" (click)="reserve(3)">S</div>
-    <div class="dock S bottom-left" [ngClass]="{'unavailable': !isDockAvailable(9)}" (click)="reserve(9)">S</div>
-    <div class="dock S bottom-mid-left" [ngClass]="{'unavailable': !isDockAvailable(8)}" (click)="reserve(8)">S</div>
-    <div class="dock S bottom-mid-right" [ngClass]="{'unavailable': !isDockAvailable(6)}" (click)="reserve(6)">S</div>
-    <div class="dock S bottom-right" [ngClass]="{'unavailable': !isDockAvailable(5)}" (click)="reserve(5)">S</div>
+      <div
+        class="dock S top-left"
+        [ngClass]="{ unavailable: !isDockAvailable(11) }"
+        (click)="reserve(11)"
+      >
+        S
+      </div>
+      <div
+        class="dock S top-mid-left"
+        [ngClass]="{ unavailable: !isDockAvailable(12) }"
+        (click)="reserve(12)"
+      >
+        S
+      </div>
+      <div
+        class="dock S top-mid-right"
+        [ngClass]="{ unavailable: !isDockAvailable(2) }"
+        (click)="reserve(2)"
+      >
+        S
+      </div>
+      <div
+        class="dock S top-right"
+        [ngClass]="{ unavailable: !isDockAvailable(3) }"
+        (click)="reserve(3)"
+      >
+        S
+      </div>
+      <div
+        class="dock S bottom-left"
+        [ngClass]="{ unavailable: !isDockAvailable(9) }"
+        (click)="reserve(9)"
+      >
+        S
+      </div>
+      <div
+        class="dock S bottom-mid-left"
+        [ngClass]="{ unavailable: !isDockAvailable(8) }"
+        (click)="reserve(8)"
+      >
+        S
+      </div>
+      <div
+        class="dock S bottom-mid-right"
+        [ngClass]="{ unavailable: !isDockAvailable(6) }"
+        (click)="reserve(6)"
+      >
+        S
+      </div>
+      <div
+        class="dock S bottom-right"
+        [ngClass]="{ unavailable: !isDockAvailable(5) }"
+        (click)="reserve(5)"
+      >
+        S
+      </div>
 
-    <img
-      class="center-icon"
-      src="https://i.ibb.co/hFLYbstJ/image-removebg-preview-1.png"
-      alt="logo"
-    />
+      <img
+        class="center-icon"
+        src="https://i.ibb.co/hFLYbstJ/image-removebg-preview-1.png"
+        alt="logo"
+      />
+    </div>
   </div>
 
-  <div class="harbor">
-    <p>{{ 'dock-map.docklevel' | translate }}: 2</p>
-    <div class="dock L left" [ngClass]="{'unavailable': !isDockAvailable(22)}" (click)="reserve(22)">L</div>
-    <div class="dock L right" [ngClass]="{'unavailable': !isDockAvailable(16)}" (click)="reserve(16)">L</div>
+  <div class="harbor-wrapper">
+    <div class="harbor-level">{{ "dock-map.docklevel" | translate }}: 2</div>
+    <div class="harbor">
+      <div
+        class="dock L left"
+        [ngClass]="{ unavailable: !isDockAvailable(22) }"
+        (click)="reserve(22)"
+      >
+        L
+      </div>
+      <div
+        class="dock L right"
+        [ngClass]="{ unavailable: !isDockAvailable(16) }"
+        (click)="reserve(16)"
+      >
+        L
+      </div>
 
-    <div class="dock M top-center" [ngClass]="{'unavailable': !isDockAvailable(13)}" (click)="reserve(13)">M</div>
-    <div class="dock M bottom-center" [ngClass]="{'unavailable': !isDockAvailable(19)}" (click)="reserve(19)">M</div>
+      <div
+        class="dock M top-center"
+        [ngClass]="{ unavailable: !isDockAvailable(13) }"
+        (click)="reserve(13)"
+      >
+        M
+      </div>
+      <div
+        class="dock M bottom-center"
+        [ngClass]="{ unavailable: !isDockAvailable(19) }"
+        (click)="reserve(19)"
+      >
+        M
+      </div>
 
-    <div class="dock S top-left" [ngClass]="{'unavailable': !isDockAvailable(23)}" (click)="reserve(23)">S</div>
-    <div class="dock S top-mid-left" [ngClass]="{'unavailable': !isDockAvailable(24)}" (click)="reserve(24)">S</div>
-    <div class="dock S top-mid-right" [ngClass]="{'unavailable': !isDockAvailable(14)}" (click)="reserve(14)">S</div>
-    <div class="dock S top-right" [ngClass]="{'unavailable': !isDockAvailable(15)}" (click)="reserve(15)">S</div>
-    <div class="dock S bottom-left" [ngClass]="{'unavailable': !isDockAvailable(21)}" (click)="reserve(21)">S</div>
-    <div class="dock S bottom-mid-left" [ngClass]="{'unavailable': !isDockAvailable(20)}" (click)="reserve(20)">S</div>
-    <div class="dock S bottom-mid-right" [ngClass]="{'unavailable': !isDockAvailable(18)}" (click)="reserve(18)">S</div>
-    <div class="dock S bottom-right" [ngClass]="{'unavailable': !isDockAvailable(17)}" (click)="reserve(17)">S</div>
+      <div
+        class="dock S top-left"
+        [ngClass]="{ unavailable: !isDockAvailable(23) }"
+        (click)="reserve(23)"
+      >
+        S
+      </div>
+      <div
+        class="dock S top-mid-left"
+        [ngClass]="{ unavailable: !isDockAvailable(24) }"
+        (click)="reserve(24)"
+      >
+        S
+      </div>
+      <div
+        class="dock S top-mid-right"
+        [ngClass]="{ unavailable: !isDockAvailable(14) }"
+        (click)="reserve(14)"
+      >
+        S
+      </div>
+      <div
+        class="dock S top-right"
+        [ngClass]="{ unavailable: !isDockAvailable(15) }"
+        (click)="reserve(15)"
+      >
+        S
+      </div>
+      <div
+        class="dock S bottom-left"
+        [ngClass]="{ unavailable: !isDockAvailable(21) }"
+        (click)="reserve(21)"
+      >
+        S
+      </div>
+      <div
+        class="dock S bottom-mid-left"
+        [ngClass]="{ unavailable: !isDockAvailable(20) }"
+        (click)="reserve(20)"
+      >
+        S
+      </div>
+      <div
+        class="dock S bottom-mid-right"
+        [ngClass]="{ unavailable: !isDockAvailable(18) }"
+        (click)="reserve(18)"
+      >
+        S
+      </div>
+      <div
+        class="dock S bottom-right"
+        [ngClass]="{ unavailable: !isDockAvailable(17) }"
+        (click)="reserve(17)"
+      >
+        S
+      </div>
 
-    <img
-      class="center-icon"
-      src="https://i.ibb.co/hFLYbstJ/image-removebg-preview-1.png"
-      alt="logo"
-    />
+      <img
+        class="center-icon"
+        src="https://i.ibb.co/hFLYbstJ/image-removebg-preview-1.png"
+        alt="logo"
+      />
+    </div>
   </div>
 </div>

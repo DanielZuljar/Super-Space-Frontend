@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, formatDate } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReservationService } from '../../../shared/services/reservation.service';
 import { ProfileService } from '../../../shared/services/profile.service';
@@ -11,8 +11,8 @@ import { Profile } from '../../../shared/models/profile-model';
 interface ReservationDTO {
   startTime: string;
   endTime: string;
-  dock: dock;
-  spaceship: spaceship;
+  dockId: number;
+  spaceShipId: number;
 }
 
 @Component({
@@ -26,6 +26,7 @@ export class ReservationFormComponent implements OnInit {
   private reservationService = inject(ReservationService);
   private profileService = inject(ProfileService);
   private dockService = inject(DockService);
+  successMessage: string = '';
 
   ships: spaceship[] = []; // Use the actual interface
   docks: dock[] = [];
@@ -126,6 +127,7 @@ export class ReservationFormComponent implements OnInit {
 
     this.isLoading = true;
     this.errorMessage = '';
+    this.successMessage = ''; // Reset success message
 
     if (!this.selectedShip || !this.selectedDock) {
       this.errorMessage = 'Please select both a ship and a dock';
@@ -134,27 +136,34 @@ export class ReservationFormComponent implements OnInit {
     }
 
     const reservationData: ReservationDTO = {
-      startTime: this.formatForBackend(this.startTime),
-      endTime: this.formatForBackend(this.endTime),
-      dock: this.selectedDock,
-      spaceship: this.selectedShip,
+      startTime: formatDate(this.startTime, 'yyyy-MM-dd_hh:mm:ss', 'en'),
+      endTime: formatDate(this.endTime, 'yyyy-MM-dd_hh:mm:ss', 'en'),
+      dockId: this.selectedDock.id,
+      spaceShipId: this.selectedShip.id,
     };
 
     this.reservationService.createReservation(reservationData).subscribe({
       next: (response) => {
         console.log('Reservation created:', response);
+        this.successMessage = 'Reservation successfully placed!';
         this.resetForm();
         this.isLoading = false;
+
+        // Clear success message after 5 seconds
+        setTimeout(() => {
+          this.successMessage = '';
+        }, 5000);
       },
       error: (err) => {
         console.error('Reservation error:', err);
         this.errorMessage =
-          err.error?.message || 'Failed to create reservation';
+          err.error?.message ||
+          err.error?.text || // This will catch the "reservation placed." text
+          'Failed to create reservation';
         this.isLoading = false;
       },
     });
   }
-
   private validateForm(): boolean {
     if (!this.selectedShip) {
       this.errorMessage = 'Please select a ship';

@@ -66,7 +66,8 @@
           >
             <option [ngValue]="null" disabled>Select a dock</option>
             <option *ngFor="let dock of availableDocks" [ngValue]="dock">
-              Dock {{ dock.dockNummer }} (Level {{ dock.level }})
+              Dock {{ dock.dockNummer }} (Level {{ dock.level }}) (Size
+              {{ dock.size }})
             </option>
           </select>
         </div>
@@ -74,6 +75,15 @@
         <button type="submit" class="reservation-btn" [disabled]="isLoading">
           {{ isLoading ? "Processing..." : "Create Reservation" }}
         </button>
+
+        <div *ngIf="errorMessage" class="reservation-error">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Add this success message div -->
+        <div *ngIf="successMessage" class="reservation-success">
+          {{ successMessage }}
+        </div>
 
         <div *If="errorMessage" class="reservation-error">
           {{ errorMessage }}

@@ -10,6 +10,8 @@ $bg-gray-light: #262626;
   display: flex;
   flex-direction: row;
   gap: 10rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .harbor {
@@ -124,7 +126,6 @@ $bg-gray-light: #262626;
     right: 18%;
   }
 
-
   &.reserved {
     background-color: #e74c3c;
     color: white;
@@ -140,7 +141,6 @@ $bg-gray-light: #262626;
     color: white;
     border-color: #2980b9;
   }
-
 
   &.unavailable {
     background-color: #e74c3c;
@@ -241,4 +241,25 @@ $bg-gray-light: #262626;
       right: 16%;
     }
   }
+}
+
+p {
+  color: $yellow;
+}
+
+.harbor-level {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2em;
+  font-weight: bold;
+  color: $yellow;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.harbor-wrapper {
+  position: relative;
+  margin-top: 50px; /* Make space for the level indicator */
 }
