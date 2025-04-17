@@ -22,7 +22,8 @@
     "grootte": "Dock size: ",
     "type": "Type ship: ",
     "del": "Delete reservation",
-    "shipnumber": "Registered shipnumber:"
+    "shipnumber": "Registered shipnumber:",
+    "shipsize": "Ship size: "
   },
 
   "create-ship": {
