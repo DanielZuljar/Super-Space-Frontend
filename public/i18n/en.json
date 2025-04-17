@@ -16,7 +16,8 @@
     "niveau": "Dock level: ",
     "grootte": "Dock size: ",
     "type": "Type ship: ",
-    "del": "Delete reservation"
+    "del": "Delete reservation",
+    "shipnumber": "Registered shipnumber:"
   },
 
   "create-ship": {
