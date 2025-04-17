@@ -1,88 +1,126 @@
-* {
-  color: #ebca25;
-}
+// Colors
+$yellow: rgb(255, 231, 17);
+$yellow-light: rgb(255, 241, 85);
+$yellow-dark: rgb(230, 208, 15);
+$bg-dark: #000000;
+$bg-gray: #1a1a1a;
+$bg-gray-light: #262626;
+
+// Typography
+$text-base: 1rem;
+$text-sm: 0.875rem;
+$text-lg: 1.125rem;
+$text-xl: 1.25rem;
+$text-2xl: 1.5rem;
+$text-3xl: 2rem;
+$text-4xl: 3rem;
+$text-5xl: 4rem;
+
+// Spacing
+$spacing-1: 0.25rem;
+$spacing-2: 0.5rem;
+$spacing-3: 0.75rem;
+$spacing-4: 1rem;
+$spacing-5: 1.25rem;
+$spacing-6: 1.5rem;
+$spacing-8: 2rem;
+$spacing-10: 2.5rem;
+$spacing-12: 3rem;
+$spacing-16: 4rem;
+$spacing-20: 5rem;
+
+// Breakpoints
+$sm: 576px;
+$md: 768px;
+$lg: 992px;
+$xl: 1200px;
 
 #profile-section {
-  background-color: #1a1a1a;
-}
+  background-color: $bg-gray;
+  padding: $spacing-4;
 
-h1 {
-  font-size: 4rem;
-  margin-left: 5rem;
-  margin-bottom: 4rem;
-}
-
-h2 {
-  padding-left: 5rem;
-
-}
-
-p {
-  padding-left: 5rem;
-  padding-bottom: 5rem;
-}
-
-.add-ship-btn {
-  display: inline-block;
-  background-color: #EBCA25FF;
-  color: white;
-  padding: 0.5rem 1.5rem;
-  border-radius: 6px;
-  font-size: 1rem;
-  margin-bottom: 1.5rem;
-  transition: background-color 0.2s ease;
-  cursor: pointer;
-
-  &:hover {
-    background-color: #ebca25;
+  h1 {
+    font-size: $text-3xl;
+    margin-bottom: $spacing-8;
+    color: $yellow;
+    padding-left: $spacing-2;
   }
 
-  &:focus {
-    outline: none;
+  h2 {
+    font-size: $text-2xl;
+    margin: $spacing-8 0 $spacing-4;
+    color: $yellow;
+    padding-left: $spacing-2;
+  }
+
+  p {
+    font-size: $text-base;
+    margin-bottom: $spacing-8;
+    padding-left: $spacing-2;
   }
 }
 
 .add-ship-btn {
   display: inline-block;
-  background-color: #EBCA25FF;
-  color: white;
-  padding: 0.5rem 1.5rem;
+  background-color: $yellow;
+  color: $bg-dark;
+  padding: $spacing-3 $spacing-4;
   border-radius: 6px;
-  font-size: 1rem;
-  margin-bottom: 1.5rem;
-  transition: background-color 0.2s ease;
+  font-size: $text-base;
+  margin: 0 $spacing-2 $spacing-6;
+  border: none;
   cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
 
   &:hover {
-    background-color: #000000;
+    background-color: $yellow-dark;
   }
 
   &:focus {
     outline: none;
+    box-shadow: 0 0 0 2px rgba($yellow, 0.5);
   }
 }
 
-.create-ship-form {
-  margin-bottom: 2rem;
-  background-color: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+@media (min-width: $sm) {
+  #profile-section {
+    padding: $spacing-6;
+
+    h1 {
+      font-size: $text-4xl;
+      padding-left: $spacing-4;
+    }
+
+    h2,
+    p {
+      padding-left: $spacing-4;
+    }
+  }
 }
 
-p {
-  font-size: 1.1rem;
-  color: #4b5563;
-  margin-bottom: 1rem;
+@media (min-width: $md) {
+  #profile-section {
+    padding: $spacing-8 $spacing-12;
+
+    h1 {
+      font-size: $text-5xl;
+      padding-left: $spacing-8;
+    }
+
+    h2,
+    p {
+      padding-left: $spacing-8;
+    }
+  }
 }
 
-h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #000000;
-  margin-bottom: 1rem;
+@media (min-width: $lg) {
+  #profile-section {
+    padding: $spacing-8 $spacing-20;
+  }
 }
 
+#faction {
+  color: $yellow;
+}

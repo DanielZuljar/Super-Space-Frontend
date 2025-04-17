@@ -1,10 +1,10 @@
 <form [formGroup]="maintenanceFrom" (ngSubmit)="onSubmit()">
   <p>
-    <label for="start-time">Start Time</label>
+    <label for="start-time">{{ 'admin.Starttijd' | translate }}</label>
     <input id="start-time" type="datetime-local" formControlName="startTime">
   </p>
   <p>
-    <label for="end-time">End Time</label>
+    <label for="end-time">{{ 'admin.Starttijd' | translate }}</label>
     <input id="end-time" type="datetime-local" formControlName="endTime">
   </p>
   <p>

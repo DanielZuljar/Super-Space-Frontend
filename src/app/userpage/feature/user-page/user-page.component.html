@@ -1,8 +1,8 @@
 <section id="profile-section">
-  <h1>{{ 'user-page.myProfile' | translate }}</h1>
+  <h1>{{ "user-page.myProfile" | translate }}</h1>
 
   <button (click)="toggleAddShipForm()" class="add-ship-btn">
-    {{ showAddShipForm ? 'Cancel' : 'Add new SpaceShip' }}
+    {{ showAddShipForm ? "Cancel" : "Add new SpaceShip" }}
   </button>
 
   <app-create-ship
@@ -10,15 +10,29 @@
     (shipAdded)="onShipAdded($event)"
   ></app-create-ship>
 
-  <p>{{ 'user-page.faction' | translate }} {{profile?.faction}}</p>
-  <h2>{{'user-page.reservation' | translate}}</h2>
-  @if (reservations){
-    @for (reservation of reservations  ; track reservation.id){
-      <app-reservation-card reservationNumber="{{reservation.id}}" [startTime]="reservation.startTime" [endTime]="reservation.endTime" [shipId]="reservation.spaceShip.id" [dockLevel]="reservation.dock.level" [dockSize]="reservation.dock.size" [dockNumber]="reservation.dock.dockNummer" shipImg="{{reservation.spaceShip.imageUrl}}"/>
-    }
-  }
-  <h2>{{ 'user-page.myShip' | translate }}</h2>
+  <p id="faction">
+    {{ "user-page.faction" | translate }} {{ profile?.faction }}
+  </p>
+  <h2>{{ "user-page.reservation" | translate }}</h2>
+  @if (reservations){ @for (reservation of reservations ; track reservation.id){
+  <app-reservation-card
+    reservationNumber="{{ reservation.id }}"
+    [startTime]="reservation.startTime"
+    [endTime]="reservation.endTime"
+    [shipId]="reservation.spaceShip.id"
+    [dockLevel]="reservation.dock.level"
+    [dockSize]="reservation.dock.size"
+    [dockNumber]="reservation.dock.dockNummer"
+    shipImg="{{ reservation.spaceShip.imageUrl }}"
+  />
+  } }
+  <h2>{{ "user-page.myShip" | translate }}</h2>
   @for (ships of profile?.spaceShips ; track ships.id){
-  <app-ship-card [ShipId]=ships.id ShipSize="{{ships.size}}" ShipType="{{ships.type}}" ShipImg="{{ships.imageUrl}}"/>
+  <app-ship-card
+    [ShipId]="ships.id"
+    ShipSize="{{ ships.size }}"
+    ShipType="{{ ships.type }}"
+    ShipImg="{{ ships.imageUrl }}"
+  />
   }
 </section>

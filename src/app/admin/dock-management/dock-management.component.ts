@@ -5,13 +5,15 @@ import { DockService } from '../../shared/services/dock.service';
 import { dock } from '../../shared/models/dock-model';
 import { MaintenanceComponent } from './maintenance/maintenance.component';
 import { MaintenanceFormComponent } from './maintenance-form/maintenance-form.component';
+import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-dock-management',
-  imports: [
-    MaintenanceComponent,
-    MaintenanceFormComponent
-  ],
+    imports: [
+        MaintenanceComponent,
+        MaintenanceFormComponent,
+        TranslatePipe
+    ],
   templateUrl: './dock-management.component.html',
   styleUrl: './dock-management.component.scss'
 })

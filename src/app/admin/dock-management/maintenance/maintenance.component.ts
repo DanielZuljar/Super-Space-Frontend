@@ -1,9 +1,12 @@
 import { Component, input, output } from '@angular/core';
 import { Maintenance } from '../../../shared/models/maintenance-model';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-maintenance',
-  imports: [],
+  imports: [
+    TranslatePipe
+  ],
   templateUrl: './maintenance.component.html',
   styleUrl: './maintenance.component.scss'
 })
