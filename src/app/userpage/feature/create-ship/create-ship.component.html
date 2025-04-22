@@ -10,16 +10,16 @@
     <div>
       <label for="size">Size of the space ship:</label>
       <select id="size" formControlName="size">
-        <option value="S">S</option>
-        <option value="M">M</option>
-        <option value="L">L</option>
+        <option value="S">Small (S)</option>
+        <option value="M">Medium (M)</option>
+        <option value="L">Large (L)</option>
       </select>
     </div>
 
     <div>
-      <label for="type">Type Schip:</label>
+      <label for="type">Type of SpaceShip:</label>
       <select id="type" formControlName="type">
-        <option value="">Select</option>
+        <option value="">Select a Type</option>
         <option value="cargo">Cargo</option>
         <option value="trade">Trade</option>
         <option value="civilian">Civilian</option>
@@ -28,30 +28,28 @@
     </div>
 
     <div>
-      <label for="imageUrl">Ship image Url:</label>
-      <input
-        id="imageUrl"
-        formControlName="imageLink"
-        type="url"
-        required
-      />
+      <label for="imageUrl">Ship image URL:</label>
+      <input id="imageUrl" formControlName="imageLink" type="url" required />
     </div>
 
     <div>
-      <label for="dangerousCargo">Is the Cargo dangerous:</label>
+      <label for="dangerousCargo">Is the Cargo Dangerous?</label>
       <input
         id="dangerousCargo"
         type="checkbox"
         formControlName="dangerousCargo"
         [disabled]="createShipForm.get('type')?.value !== 'trade'"
       />
+      <small *ngIf="createShipForm.get('type')?.value === 'trade'">
+        Only ships of type "Trade" can carry dangerous cargo.
+      </small>
     </div>
 
     <button type="submit" [disabled]="isLoading || createShipForm.invalid">
-      {{ isLoading ? 'loading' : 'Add new Ship to profile' }}
+      {{ isLoading ? 'loading...' : 'Add new Ship to profile' }}
     </button>
 
-    <div *ngIf="errorMessage" class="error-message">
+    <div *ngif="errorMessage" class="error-message">
       {{ errorMessage }}
     </div>
   </form>

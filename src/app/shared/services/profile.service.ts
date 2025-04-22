@@ -1,7 +1,7 @@
 import { effect, inject, Injectable, Signal, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
 import { Profile } from '../models/profile-model';
-import { Observable, tap } from 'rxjs';
+import {Observable, tap, throwError} from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { SpaceShipDTO } from '../models/dto/spaceship-dto-model';
 import { spaceship } from '../models/spaceship-model';
@@ -40,9 +40,18 @@ export class ProfileService {
       })
     );
   }
-  createSpaceship(spaceShipDTO: spaceship) {
-    return this.httpClient.post('http://localhost:8080/spaceship', spaceShipDTO);
+  createSpaceship(ship: any): Observable<any> {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      return throwError('No token found in localStorage');
+    }
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+    return this.httpClient.post('http://localhost:8080/api/spaceship', ship, { headers });
   }
+
+
   public setProfile(updatedProfile: Profile): void {
     this.profile.set(updatedProfile);
   }
